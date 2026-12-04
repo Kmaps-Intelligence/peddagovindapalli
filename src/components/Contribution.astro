@@ -1,0 +1,33 @@
+---
+import { pages, type Language } from '../data/site';
+import { publicFormUrl } from '../lib/urls';
+
+const { language } = Astro.props as { language: Language };
+const en = language === 'en';
+const formUrl = publicFormUrl();
+const descriptions = en ? [
+  'For a photo, include the location, the approximate year, who took it and permission to share it. For a story, tell us where it came from.',
+  'Include the place or page, the detail that needs an update and a source we can check.',
+  'Help collect memories, review Telugu copy or verify village records.'
+] : [
+  'చిత్రంతో పాటు ప్రదేశం, సుమారు సంవత్సరం, చిత్రాన్ని తీసిన వారి పేరు, పంచుకోవడానికి అనుమతి వివరాలను ఇవ్వండి. కథకు దాని మూలాన్ని తెలియజేయండి.',
+  'ప్రదేశం లేదా పేజీ, సవరించాల్సిన వివరాలు, మేము పరిశీలించగల మూలాన్ని ఇవ్వండి.',
+  'జ్ఞాపకాలను సేకరించడం, తెలుగు పాఠ్యాన్ని పరిశీలించడం, గ్రామ వివరాలను ధృవీకరించడంలో సహాయం చేయండి.'
+];
+---
+<div class="contribution-options">
+  {pages.contribute.sections.map(({ key, name }, index) => (
+    <section id={key}>
+      <h2>{name[language]}</h2>
+      <p>{descriptions[index]}</p>
+    </section>
+  ))}
+</div>
+<div class="contribution-contact">
+  {formUrl ? (
+    <>
+      <p>{en ? 'An editor will review your contribution before it can appear on the site.' : 'మీరు పంపిన వివరాలను వెబ్‌సైట్‌లో పెట్టే ముందు సంపాదకులు పరిశీలిస్తారు.'}</p>
+      <a class="button button-forest" href={formUrl}>{en ? 'Open the contribution form' : 'సమర్పణ ఫారం తెరవండి'}</a>
+    </>
+  ) : <p class="empty-state">{en ? 'Online submissions will open when the village editors have a reviewed submission form.' : 'గ్రామ సంపాదకులు సమర్పణ ఫారాన్ని పరిశీలించి ఆమోదించిన తర్వాత ఆన్‌లైన్ సమర్పణలు ప్రారంభమవుతాయి.'}</p>}
+</div>

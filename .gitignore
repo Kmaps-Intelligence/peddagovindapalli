@@ -1,0 +1,13 @@
+node_modules/
+.astro/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Original community media and local review copies.
+/Photos-1-001.zip
+/.photo-review/
+/ref images/

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Contribution from '../../../components/Contribution.astro';
+import LeadershipListing from '../../../components/LeadershipListing.astro';
+import RecordListing from '../../../components/RecordListing.astro';
+import SectionBanner from '../../../components/SectionBanner.astro';
+import Search from '../../../components/Search.astro';
+import { languages, pageKeys, pages, type Language, type Page } from '../../../data/site';
+
+export const getStaticPaths = () => languages.flatMap(lang =>
+  pageKeys.map(page => ({ params: { lang, page } }))
+);
+const { lang, page: key } = Astro.params;
+const language = lang as Language;
+const page = key as Page;
+const config = pages[page];
+---
+<BaseLayout {language} {page} title={config.title[language]} description={config.description[language]}>
+  <SectionBanner {language} {page} />
+  <div class:list={['shell', 'page-body', ['search', 'contribute'].includes(page) && 'narrow']}>
+    {page === 'search' ? <Search {language} /> :
+      page === 'contribute' ? <Contribution {language} /> :
+      page === 'leadership' ? <LeadershipListing {language} /> :
+      <RecordListing {page} {language} />}
+  </div>
+</BaseLayout>

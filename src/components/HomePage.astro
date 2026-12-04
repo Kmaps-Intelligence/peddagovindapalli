@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import heroPhoto from '../assets/homepage-temple-photo.webp';
+import villageLane from '../assets/village-lane-illustration.webp';
+import Icon from './Icon.astro';
+import RecordCard from './RecordCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { home, homepagePhoto } from '../data/home';
+import { pages, tagline, ui, villageName, type Language } from '../data/site';
+import { isArchived, recordsFor } from '../lib/records';
+import { pagePath } from '../lib/urls';
+
+const { language, root = false } = Astro.props as { language: Language; root?: boolean };
+const en = language === 'en';
+const records = await recordsFor(language);
+const features = (['places', 'culture', 'people', 'gallery'] as const).map(page => ({
+  page,
+  entries: records.filter(entry => entry.data.page === page && !isArchived(entry)).slice(0, 3)
+})).filter(({ entries }) => entries.length);
+const notices = records.filter(entry => entry.data.page === 'announcements' && !isArchived(entry)).slice(0, 3);
+const titles = {
+  places: pages.places.title,
+  culture: { en: 'Festivals and celebrations', te: 'పండుగలు, వేడుకలు' },
+  people: pages.people.title,
+  gallery: home.memoryTitle
+};
+---
+<BaseLayout {language} title={villageName[language]} description={home.description[language]} noIndex={root}
+  socialImage={{ file: 'homepage-social.jpg', alt: homepagePhoto.alt[language] }}>
+  <section class="hero" aria-labelledby="hero-title">
+    <Image src={heroPhoto} alt={homepagePhoto.alt[language]} widths={[640, 960, 1280, 1600]} sizes="(max-width: 740px) 1280px, 100vw" priority class="hero-media" />
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">{home.welcome[language]}</p>
+        <h1 id="hero-title">{villageName[language]}</h1>
+        <p class="hero-tag" lang={en ? 'te' : 'en'}>{tagline[en ? 'te' : 'en']}</p>
+        <p class="hero-description">{home.description[language]}</p>
+        <div class="actions">
+          <a class="button button-gold" href="#explore">{home.explore[language]}</a>
+          <a class="button button-glass" href={pagePath(language, 'places')}>{home.discover[language]}</a>
+        </div>
+      </div>
+    </div>
+    <a class="hero-credit" href={homepagePhoto.source}>{homepagePhoto.sourceLabel[language]}</a>
+  </section>
+
+  <section class="shell home-story" aria-labelledby="story-title">
+    <figure class="illustration">
+      <Image src={villageLane} alt={en ? 'Painted countryside path beside tiled homes and fields' : 'పెంకుటిళ్లు, పొలాల పక్కన గ్రామీణ దారి చిత్రణ'} widths={[480, 768, 1120]} sizes="(max-width: 740px) 92vw, 49vw" />
+      <figcaption>{ui.illustration[language]}</figcaption>
+    </figure>
+    <div class="story-copy">
+      <p class="eyebrow">{home.story[language]}</p>
+      <h2 id="story-title">{home.storyTitle[language]}</h2>
+      <p>{home.storyBody[language]}</p>
+      <a class="text-link" href={pagePath(language, 'about')}>{home.storyLink[language]}</a>
+    </div>
+  </section>
+
+  <section class="explore-band" id="explore" aria-labelledby="explore-title">
+    <div class="shell section-space">
+      <h2 id="explore-title">{home.explore[language]}</h2>
+      <div class="explore-grid">
+        {home.entries.map(({ page, name, icon }) => (
+          <a class="explore-entry" href={pagePath(language, page)}>
+            <span class="icon-round"><Icon name={icon} /></span>
+            <h3>{name[language]}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {features.map(({ page, entries }) => (
+    <section class="shell section-space home-records" aria-labelledby={`home-${page}`}>
+      <div class="section-heading">
+        <h2 id={`home-${page}`}>{titles[page][language]}</h2>
+        <a class="text-link" href={pagePath(language, page)}>{pages[page].label[language]}</a>
+      </div>
+      <div class="record-grid">{entries.map(entry => <RecordCard {entry} {language} />)}</div>
+    </section>
+  ))}
+
+  {!features.some(({ page }) => page === 'gallery') && (
+    <section class="shell section-space home-memory" aria-labelledby="memory-title">
+      <span class="icon-round"><Icon name="gallery" size={30} /></span>
+      <div>
+        <h2 id="memory-title">{home.memoryTitle[language]}</h2>
+        <p>{home.memoryBody[language]}</p>
+        <a class="text-link" href={pagePath(language, 'gallery')}>{home.galleryLink[language]}</a>
+      </div>
+    </section>
+  )}
+
+  <section class="shell home-notices" aria-labelledby="notices-title">
+    <div class="section-heading">
+      <h2 id="notices-title">{pages.announcements.title[language]}</h2>
+      <a class="text-link" href={pagePath(language, 'announcements')}>{home.noticeLink[language]}</a>
+    </div>
+    {notices.length ? <div class="record-grid">{notices.map(entry => <RecordCard {entry} {language} />)}</div> : <p>{ui.noNotices[language]}</p>}
+  </section>
+
+  <section class="connect-band">
+    <div class="shell">
+      <Icon name="leaf" size={34} />
+      <h2>{home.connect[language]}</h2>
+      <p>{home.connectBody[language]}</p>
+      <a class="button button-gold" href={pagePath(language, 'contribute')}>{pages.contribute.label[language]}</a>
+    </div>
+  </section>
+</BaseLayout>

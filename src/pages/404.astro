@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pagePath, sitePath } from '../lib/urls';
+---
+<BaseLayout language="en" title="Page not found" description="Find your way back to the village website." path={sitePath('404.html')} noIndex hasTranslation={false}>
+  <div class="shell narrow page-body">
+    <h1>Page not found</h1>
+    <p>Check the address or return to the village homepage.</p>
+    <a class="button button-forest" href={pagePath('en')}>Back to home</a>
+  </div>
+</BaseLayout>

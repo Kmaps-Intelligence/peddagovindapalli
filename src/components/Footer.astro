@@ -1,0 +1,29 @@
+---
+import Brand from './Brand.astro';
+import { pages, type Language } from '../data/site';
+import { pagePath } from '../lib/urls';
+const { language, alternatePath } = Astro.props as { language: Language; alternatePath: string };
+const en = language === 'en';
+---
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Brand language={language} />
+        <p>{en ? 'A home for the stories and memories of Pedda Govinda Palli.' : 'పెద్ద గోవిందపల్లి కథలకు, జ్ఞాపకాలకు ఒక వేదిక.'}</p>
+      </div>
+      <div>
+        <h2>{en ? 'Explore' : 'తెలుసుకోండి'}</h2>
+        <ul>{(['about', 'places', 'culture', 'people', 'gallery'] as const).map(page => <li><a href={pagePath(language, page)}>{pages[page].label[language]}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>{en ? 'Village information' : 'గ్రామ సమాచారం'}</h2>
+        <ul>{(['leadership', 'directory', 'announcements', 'contribute'] as const).map(page => <li><a href={pagePath(language, page)}>{pages[page].label[language]}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© {new Date().getFullYear()} {en ? 'Pedda Govinda Palli' : 'పెద్ద గోవిందపల్లి'}</span>
+      <a href={alternatePath} lang={en ? 'te' : 'en'} hreflang={en ? 'te' : 'en'}>{en ? 'తెలుగు' : 'English'}</a>
+    </div>
+  </div>
+</footer>

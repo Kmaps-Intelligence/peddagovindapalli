@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { type Language, pages, ui } from '../data/site';
+import { formatDate, type RecordEntry } from '../lib/records';
+import { pagePath } from '../lib/urls';
+
+interface Props { entry: RecordEntry; language: Language; headingLevel?: 'h3' | 'h4' }
+const { entry, language, headingLevel: Heading = 'h3' } = Astro.props;
+const { data } = entry;
+const category = pages[data.page].sections.find(section => section.key === data.section)?.name[language];
+const thumbnail = data.photo?.image ?? data.video?.thumbnail;
+const displayDate = data.eventDate ?? data.photo?.takenOn ?? data.publishedAt;
+---
+<article class="record-card">
+  <a href={pagePath(language, data.page, data.slug)}>
+    {thumbnail && <Image src={thumbnail} alt={data.photo?.alt ?? ''} widths={[320, 640, 960]} sizes="(max-width: 700px) 92vw, 30vw"
+      class:list={['record-image', data.page === 'leadership' && 'record-portrait']} />}
+    <div class="record-copy">
+      <p class="eyebrow">{category}{displayDate && <> <span aria-hidden="true">·</span> <time datetime={displayDate}>{formatDate(displayDate, language)}</time></>}</p>
+      <Heading>{data.title}</Heading>
+      <p>{data.summary}</p>
+      {data.page === 'leadership' && data.verifiedOn && (
+        <p class="record-verified">{ui.verified[language]} <time datetime={data.verifiedOn}>{formatDate(data.verifiedOn, language)}</time></p>
+      )}
+    </div>
+  </a>
+</article>

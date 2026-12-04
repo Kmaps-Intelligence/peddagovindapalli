@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/fraunces';
+import '@fontsource/noto-sans-telugu/400.css';
+import '@fontsource/noto-sans-telugu/700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ui, villageName, type Language, type Page } from '../data/site';
+import { pagePath, sitePath } from '../lib/urls';
+
+interface Props {
+  language: Language;
+  title: string;
+  description: string;
+  path?: string;
+  page?: Page;
+  alternatePath?: string;
+  hasTranslation?: boolean;
+  noIndex?: boolean;
+  socialImage?: { file: string; alt: string };
+}
+const { language, title, description, page, path = pagePath(language, page), hasTranslation = true, noIndex = false } = Astro.props;
+const other = language === 'en' ? 'te' : 'en';
+const alternatePath = Astro.props.alternatePath ?? pagePath(other, page);
+const canonical = new URL(path, Astro.site);
+const alternate = new URL(alternatePath, Astro.site);
+const socialImage = Astro.props.socialImage ?? {
+  file: 'social-preview.jpg',
+  alt: language === 'en' ? 'Illustration of a rural landscape' : 'గ్రామీణ ప్రకృతి దృశ్య చిత్రణ'
+};
+const fullTitle = title === villageName[language] ? title : `${title} | ${villageName[language]}`;
+---
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#203b2b" />
+    {noIndex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={sitePath('favicon.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={language} href={canonical} />
+    {hasTranslation && <link rel="alternate" hreflang={other} href={alternate} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(sitePath(socialImage.file), Astro.site)} />
+    <meta property="og:image:alt" content={socialImage.alt} />
+  </head>
+  <body>
+    <a href="#content" class="skip-link">{ui.skip[language]}</a>
+    <Header {language} {page} {alternatePath} />
+    <main id="content" tabindex="-1"><slot /></main>
+    <Footer {language} {alternatePath} />
+  </body>
+</html>

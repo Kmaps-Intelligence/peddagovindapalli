@@ -1,0 +1,153 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { pages, ui, type Language, type Page } from '../data/site';
+import { formatDate, isArchived, recordsFor, villageToday, type RecordEntry } from '../lib/records';
+import { pagePath } from '../lib/urls';
+import RecordCard from './RecordCard.astro';
+import Icon from './Icon.astro';
+import IllustrationGallery from './IllustrationGallery.astro';
+import VillageMap from './VillageMap.astro';
+
+const { language, page } = Astro.props as { language: Language; page: Page };
+const en = language === 'en';
+const entries = await recordsFor(language, page);
+const today = villageToday();
+const isPast = (entry: RecordEntry) =>
+  entry.data.page === 'culture' && entry.data.section === 'events' && (entry.data.eventDate ?? today) < today;
+const active = entries.filter(entry => !isArchived(entry) && !isPast(entry));
+const archived = entries.filter(entry => isArchived(entry) || isPast(entry));
+const sections = pages[page].sections;
+const activeSections = sections.filter(section => active.some(entry => entry.data.section === section.key));
+const showFilters = ['places', 'culture', 'gallery', 'announcements'].includes(page) && activeSections.length > 1;
+async function galleryImage(entry: RecordEntry) {
+  const photo = entry.data.photo;
+  if (!photo) return undefined;
+  return { ...photo, full: await getImage({src: photo.image, width: Math.min(photo.image.width, 1600), format: 'webp'}) };
+}
+const gallery = page === 'gallery' ? await Promise.all(active.map(async entry => ({ entry, photo: await galleryImage(entry) }))) : [];
+---
+<div class="record-listing">
+  {['places', 'directory'].includes(page) && <VillageMap entries={active} {language} />}
+  {showFilters && <div class="filters" hidden role="group" aria-label={en ? 'Filter by category' : 'వర్గం ప్రకారం వడపోయండి'}>
+    <button class="filter-chip" type="button" data-filter="" aria-pressed="true">{ui.all[language]}</button>
+    {activeSections.map(section => <button class="filter-chip" type="button" data-filter={section.key} aria-pressed="false">{section.name[language]}</button>)}
+  </div>}
+
+  {page === 'gallery' ? (
+    <>
+      {gallery.length ? (
+        <div class="gallery-grid" aria-label={en ? 'Village photographs' : 'గ్రామ ఫోటోలు'}>
+          {gallery.map(({ entry: { data }, photo }) => {
+            if (!photo) return null;
+            const captureDate = photo.takenOn ? formatDate(photo.takenOn, language) : undefined;
+            return (
+              <figure data-category={data.section}>
+                <a href={photo.full.src} data-gallery-image data-alt={photo.alt}
+                  data-caption={[data.title, captureDate, photo.credit].filter(Boolean).join(' · ')}>
+                  <Image src={photo.image} alt={photo.alt} widths={[320, 640, 960]} sizes="(max-width: 700px) 90vw, 32vw" />
+                </a>
+                <figcaption>
+                  <a href={pagePath(language, page, data.slug)}>{data.title}</a>
+                  {captureDate ? <time datetime={photo.takenOn}>{captureDate}</time> : <span>{photo.credit}</span>}
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      ) : <p class="empty-state"><Icon name="gallery" />{ui.noPhotos[language]}</p>}
+      {gallery.length === 0 && <IllustrationGallery {language} />}
+      <dialog class="lightbox" aria-label={en ? 'Image viewer' : 'చిత్ర వీక్షణ'}>
+        <div class="lightbox-actions">
+          <button type="button" data-step="-1">{en ? 'Previous' : 'మునుపటి చిత్రం'}</button>
+          <button type="button" data-step="1">{en ? 'Next' : 'తదుపరి చిత్రం'}</button>
+          <form method="dialog"><button type="submit">{ui.close[language]}</button></form>
+        </div>
+        <figure><img alt="" /><figcaption></figcaption></figure>
+      </dialog>
+    </>
+  ) : !active.length && ['announcements', 'places'].includes(page) ? (
+    <p class="empty-state">{page === 'announcements' ? ui.noNotices[language] : ui.pending[language]}</p>
+  ) :
+    sections.map(section => {
+      const records = active.filter(entry => entry.data.section === section.key);
+      if (page === 'culture' && section.key === 'events') {
+        records.sort((a, b) => (a.data.eventDate ?? '').localeCompare(b.data.eventDate ?? ''));
+      }
+      if (!records.length && ['announcements', 'places'].includes(page)) return null;
+      return (
+        <section class="entry-section" data-category={section.key} id={section.key}>
+          <h2>{section.name[language]}</h2>
+          {records.length ? <div class="record-grid">{records.map(entry => <RecordCard {entry} {language} />)}</div> : <p>{ui.pending[language]}</p>}
+        </section>
+      );
+    })
+  }
+  {archived.length > 0 && (
+    <section class="entry-section">
+      <h2>{page === 'announcements' ? ui.archived[language] : en ? 'Archive' : 'పాత వివరాలు'}</h2>
+      <div class="record-grid">{archived.map(entry => <RecordCard {entry} {language} />)}</div>
+    </section>
+  )}
+  {['about', 'people', 'culture', 'places', 'gallery', 'directory'].includes(page) && (
+    <a class="text-link listing-contribute" href={pagePath(language, 'contribute')}>{en ? 'Share information or suggest a correction' : 'సమాచారాన్ని పంచుకోండి లేదా సవరణ సూచించండి'}</a>
+  )}
+</div>
+<script>
+  for (const listing of document.querySelectorAll('.record-listing')) {
+    const filters = listing.querySelector<HTMLElement>('.filters');
+    const buttons = Array.from(listing.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    if (filters) {
+      filters.hidden = false;
+      filters.addEventListener('click', event => {
+        if (!(event.target instanceof HTMLButtonElement) || !buttons.includes(event.target)) return;
+        const choice = event.target;
+        for (const button of buttons) button.setAttribute('aria-pressed', String(button === choice));
+        for (const result of listing.querySelectorAll<HTMLElement>('[data-category]')) {
+          result.hidden = Boolean(choice.dataset.filter && result.dataset.category !== choice.dataset.filter);
+        }
+      });
+    }
+    const dialog = listing.querySelector<HTMLDialogElement>('.lightbox');
+    const image = dialog?.querySelector<HTMLImageElement>('img');
+    const caption = dialog?.querySelector('figcaption');
+    if (!dialog || !image || !caption || typeof dialog.showModal !== 'function') continue;
+    let opener: HTMLAnchorElement | undefined;
+    const links = Array.from(listing.querySelectorAll<HTMLAnchorElement>('[data-gallery-image]'));
+    let current: HTMLAnchorElement;
+    const displayedGroup = (link: HTMLAnchorElement) => links.filter(item =>
+      item.closest('.gallery-grid') === link.closest('.gallery-grid') && !item.closest('figure')?.hidden
+    );
+    const show = (link: HTMLAnchorElement) => {
+      current = link;
+      image.alt = link.dataset.alt ?? '';
+      image.src = link.href;
+      caption.textContent = link.dataset.caption ?? '';
+    };
+    const step = (direction: number) => {
+      const visible = displayedGroup(current);
+      if (visible.length < 2) return;
+      show(visible[(visible.indexOf(current) + direction + visible.length) % visible.length]);
+    };
+    for (const button of dialog.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      button.addEventListener('click', () => step(Number(button.dataset.step)));
+    }
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+    for (const link of links) {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        show(link);
+        const canStep = displayedGroup(link).length > 1;
+        for (const button of dialog.querySelectorAll<HTMLButtonElement>('[data-step]')) button.hidden = !canStep;
+        dialog.showModal();
+      });
+    }
+    dialog.addEventListener('close', () => opener?.focus());
+  }
+</script>

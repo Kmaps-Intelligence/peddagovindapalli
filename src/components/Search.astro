@@ -1,0 +1,56 @@
+---
+import { pageKeys, pages, type Language } from '../data/site';
+import { recordsFor } from '../lib/records';
+import { pagePath } from '../lib/urls';
+
+const { language } = Astro.props as { language: Language };
+const en = language === 'en';
+const records = await recordsFor(language);
+const index = [
+  ...pageKeys.filter(page => page !== 'search').map(page => ({
+    title: pages[page].title[language],
+    description: pages[page].description[language],
+    terms: [pages[page].label[language], ...pages[page].sections.map(section => section.name[language])].join(' '),
+    href: pagePath(language, page)
+  })),
+  ...records.map(({ data, body }) => ({
+    title: data.title,
+    description: data.summary,
+    terms: [data.location, data.photo?.alt, body].filter(Boolean).join(' '),
+    href: pagePath(language, data.page, data.slug)
+  }))
+];
+---
+<div class="search-tool" data-empty={en ? 'No matching results.' : 'సరిపోలే ఫలితాలు లేవు.'} data-en={en ? 'true' : 'false'}>
+  <label for="site-query">{en ? 'Search term' : 'వెతకాల్సిన పదం'}</label>
+  <input id="site-query" name="q" type="search" placeholder={en ? 'Try heritage, photos or notices' : 'వారసత్వం, చిత్రాలు లేదా ప్రకటనలు'} autocomplete="off" />
+  <p id="search-status" role="status"></p>
+  <ul class="search-results">
+    {index.map(({ title, description, terms, href }) => <li data-terms={terms}><a href={href}>{title}</a><p>{description}</p></li>)}
+  </ul>
+  <noscript><p>{en ? 'The page list is available below. Enable JavaScript to filter it.' : 'పేజీల జాబితా కింద ఉంది. వాటిని వడపోయడానికి జావాస్క్రిప్ట్ ఆన్ చేయండి.'}</p></noscript>
+</div>
+<script>
+  const search = document.querySelector<HTMLElement>('.search-tool');
+  const input = search?.querySelector<HTMLInputElement>('input');
+  const status = search?.querySelector<HTMLElement>('#search-status');
+  const items = Array.from(search?.querySelectorAll<HTMLLIElement>('li') ?? []);
+  const normalize = (value: string) => value.normalize('NFC').toLocaleLowerCase();
+  const indexed = items.map(item => ({ item, text: normalize(`${item.textContent} ${item.dataset.terms}`) }));
+  if (search && input && status) {
+    const filter = () => {
+      const words = normalize(input.value).trim().split(/\s+/).filter(Boolean);
+      let count = 0;
+      for (const { item, text } of indexed) {
+        const matches = words.every(word => text.includes(word));
+        item.hidden = !matches;
+        if (matches) count += 1;
+      }
+      status.textContent = !words.length ? '' : count === 0 ? search.dataset.empty ?? '' :
+        search.dataset.en === 'true' ? `${count} ${count === 1 ? 'result' : 'results'}` : `${count} ఫలితాలు`;
+    };
+    input.value = new URL(location.href).searchParams.get('q') ?? '';
+    filter();
+    input.addEventListener('input', filter);
+  }
+</script>

@@ -1,0 +1,76 @@
+---
+import RecordCard from './RecordCard.astro';
+import { pages, type Language } from '../data/site';
+import { isArchived, recordsFor } from '../lib/records';
+import { pagePath } from '../lib/urls';
+
+const { language } = Astro.props as { language: Language };
+const en = language === 'en';
+const records = await recordsFor(language, 'leadership');
+const groups = [
+  {
+    id: 'elected-representatives',
+    title: en ? 'Elected representatives' : 'ఎన్నికైన ప్రతినిధులు',
+    sections: ['sarpanch', 'ward'],
+    empty: en ? 'Verified details for the Sarpanch, Upa-Sarpanch and ward members will appear here.' : 'సర్పంచ్, ఉప సర్పంచ్, వార్డు సభ్యుల ధృవీకరించిన వివరాలు ఇక్కడ కనిపిస్తాయి.'
+  },
+  {
+    id: 'panchayat-and-services',
+    title: en ? 'Panchayat and public services' : 'పంచాయతీ, ప్రజా సేవలు',
+    sections: ['administration', 'panchayat', 'works', 'meetings'],
+    empty: en ? 'Verified administration, Gram Sabha and development records will appear here.' : 'పరిపాలన, గ్రామ సభ, అభివృద్ధి పనుల ధృవీకరించిన వివరాలు ఇక్కడ కనిపిస్తాయి.'
+  },
+  {
+    id: 'former-representatives',
+    title: en ? 'Former village leaders' : 'మాజీ గ్రామ నాయకులు',
+    sections: ['former'],
+    empty: en ? 'Confirmed names and terms of former village leaders will appear here.' : 'మాజీ గ్రామ నాయకుల ధృవీకరించిన పేర్లు, పదవీకాలాలు ఇక్కడ కనిపిస్తాయి.'
+  }
+];
+const archivedRepresentatives = records.filter(entry =>
+  groups[0].sections.includes(entry.data.section) && isArchived(entry)
+);
+const archivedCivicRecords = records.filter(entry =>
+  groups[1].sections.includes(entry.data.section) && isArchived(entry)
+);
+---
+<nav aria-label={en ? 'On this page' : 'ఈ పేజీలో'} class="leadership-jump">
+  {groups.map(group => <a href={`#${group.id}`}>{group.title}</a>)}
+</nav>
+<div class="leadership-entries">
+  {groups.map(group => {
+    const sections = pages.leadership.sections.filter(section => group.sections.includes(section.key)).map(section => ({
+      ...section,
+      records: records.filter(entry => entry.data.section === section.key && (section.key === 'former' || !isArchived(entry)))
+    }));
+    const hasEntries = sections.some(section => section.records.length) ||
+      (group.id === 'former-representatives' && archivedRepresentatives.length > 0);
+    return (
+      <section id={group.id} class="leadership-group">
+        <h2>{group.title}</h2>
+        {hasEntries ? (
+          <>
+            {sections.filter(section => section.records.length).map(section => (
+              <div class:list={['leadership-role', section.key === 'sarpanch' && 'leadership-primary']}>
+                {section.key !== 'former' && <h3>{section.name[language]}</h3>}
+                <div class="record-grid">{section.records.map(entry => <RecordCard {entry} {language} headingLevel={section.key === 'former' ? 'h3' : 'h4'} />)}</div>
+              </div>
+            ))}
+            {group.id === 'former-representatives' && archivedRepresentatives.length > 0 && (
+              <div class="record-grid">{archivedRepresentatives.map(entry => <RecordCard {entry} {language} />)}</div>
+            )}
+          </>
+        ) : <p>{group.empty}</p>}
+      </section>
+    );
+  })}
+  {archivedCivicRecords.length > 0 && (
+    <section class="leadership-group">
+      <h2>{en ? 'Panchayat archive' : 'పంచాయతీ పాత రికార్డులు'}</h2>
+      <div class="record-grid">{archivedCivicRecords.map(entry => <RecordCard {entry} {language} />)}</div>
+    </section>
+  )}
+</div>
+<a class="text-link listing-contribute" href={pagePath(language, 'contribute')}>
+  {en ? 'Suggest a leadership correction' : 'పాలకవర్గ వివరాలకు సవరణ సూచించండి'}
+</a>

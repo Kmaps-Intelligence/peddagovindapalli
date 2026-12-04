@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { type Language } from '../data/site';
+import { type RecordEntry } from '../lib/records';
+
+interface Props {
+  video: NonNullable<RecordEntry['data']['video']>;
+  title: string;
+  language: Language;
+}
+const { video, title, language } = Astro.props;
+const en = language === 'en';
+const watchUrl = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+---
+<figure class="youtube-video" data-youtube-id={video.youtubeId} data-video-title={title}>
+  <div class="youtube-frame">
+    <Image src={video.thumbnail} alt="" widths={[480, 760, 1280]} sizes="(max-width: 760px) 92vw, 740px" />
+    <button class="youtube-play" type="button" hidden>
+      <span aria-hidden="true">▶</span>{en ? 'Play video' : 'వీడియో చూడండి'}
+    </button>
+  </div>
+  <figcaption><a class="text-link" href={watchUrl}>{en ? 'Watch on YouTube' : 'యూట్యూబ్‌లో చూడండి'}</a></figcaption>
+</figure>
+<script>
+  for (const video of document.querySelectorAll<HTMLElement>('.youtube-video')) {
+    const play = video.querySelector<HTMLButtonElement>('.youtube-play');
+    const frame = video.querySelector('.youtube-frame');
+    if (!play || !frame || !video.dataset.youtubeId) continue;
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${video.dataset.youtubeId}?autoplay=1`;
+      player.title = video.dataset.videoTitle ?? '';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.replaceChildren(player);
+      player.focus();
+    });
+  }
+</script>

@@ -1,0 +1,40 @@
+export const homepagePhoto = {
+  source: 'https://lh3.googleusercontent.com/grass-cs/AABkmLeJn4SJP-pGzbvkHTMjmH3AAHj-hTukRL_a95PfxB6QKnwTC3-OROJPqC_W3ZNRwHurO5bw6nxA2bfomIt5FfCqIAvFmyjdQlNWpFZF_VPecbNZPL3IOklWP_sQkwAD71wuH2RPtQ=w1600',
+  alt: {
+    en: 'A white temple and a statue in its courtyard at sunset',
+    te: 'సూర్యాస్తమయ సమయంలో తెల్లని ఆలయం, ప్రాంగణంలో విగ్రహం'
+  },
+  sourceLabel: { en: 'Photo source', te: 'ఫోటో మూలం' }
+} as const;
+
+export const home = {
+  welcome: { en: 'Welcome to our hometown', te: 'మన ఊరికి స్వాగతం' },
+  description: {
+    en: 'A place where traditions live on, memories are cherished, and generations remain connected.',
+    te: 'సంప్రదాయాలు నిలిచే, జ్ఞాపకాలను పదిలంగా దాచుకునే, తరతరాలు కలిసుండే మన ఊరు.'
+  },
+  explore: { en: 'Explore our village', te: 'మన ఊరిని తెలుసుకోండి' },
+  discover: { en: 'Discover our heritage', te: 'మన వారసత్వాన్ని తెలుసుకోండి' },
+  story: { en: 'A village with a story', te: 'ఒక ఊరు, ఒక కథ' },
+  storyTitle: { en: 'A little place, a big heart.', te: 'చిన్న ఊరు, పెద్ద మనసు.' },
+  storyBody: {
+    en: 'Home is the way a familiar road feels, the stories we hear from our elders, and the people who remember us when we return. This is a place to keep those connections alive, wherever life takes us.',
+    te: 'పరిచయమైన దారి, పెద్దల నోట విన్న కథలు, తిరిగి రాగానే మనల్ని గుర్తుపట్టే మనుషులు – ఇవన్నీ మన ఊరిని గుర్తు చేస్తాయి. మనం ఎక్కడ ఉన్నా ఆ అనుబంధాలను నిలుపుకునే వేదిక ఇది.'
+  },
+  storyLink: { en: 'Discover our story', te: 'మన కథను తెలుసుకోండి' },
+  entries: [
+    { page: 'places', name: { en: 'Our heritage', te: 'మన వారసత్వం' }, icon: 'heritage' },
+    { page: 'culture', name: { en: 'Our traditions', te: 'మన సంప్రదాయాలు' }, icon: 'culture' },
+    { page: 'people', name: { en: 'Our people', te: 'మన ప్రజలు' }, icon: 'people' },
+    { page: 'gallery', name: { en: 'Our memories', te: 'మన జ్ఞాపకాలు' }, icon: 'gallery' }
+  ],
+  memoryTitle: { en: 'Memories that connect us', te: 'మనల్ని కలిపే జ్ఞాపకాలు' },
+  memoryBody: {
+    en: 'A village album begins with the photographs people choose to share. Help preserve a moment from your part of the village story.',
+    te: 'ప్రజలు పంచుకునే చిత్రాలతోనే గ్రామ ఆల్బమ్ మొదలవుతుంది. మీ జ్ఞాపకంలోని ఒక క్షణాన్ని పదిలపరచడంలో తోడ్పడండి.'
+  },
+  galleryLink: { en: 'Explore the gallery', te: 'చిత్రాలు చూడండి' },
+  noticeLink: { en: 'All announcements', te: 'అన్ని ప్రకటనలు' },
+  connect: { en: 'No matter where we go, our roots remain here.', te: 'మనం ఎక్కడికి వెళ్లినా మన మూలాలు ఇక్కడే.' },
+  connectBody: { en: 'Share a memory, a photograph or a piece of village history.', te: 'ఒక జ్ఞాపకాన్ని, చిత్రాన్ని లేదా గ్రామ చరిత్రలోని ఒక భాగాన్ని పంచుకోండి.' }
+} as const;

@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import { pages, ui, type Language } from '../data/site';
+import { type RecordEntry } from '../lib/records';
+import { pagePath } from '../lib/urls';
+
+interface Props { entries: RecordEntry[]; language: Language }
+const { entries, language } = Astro.props;
+const en = language === 'en';
+const points = entries.filter(({ data }) => data.coordinates && data.mapUrl);
+---
+{points.length > 0 && (
+  <section class="village-map" data-error={en ? 'The map could not load. The location list below is still available.' : 'మ్యాప్ తెరుచుకోలేదు. ప్రదేశాల జాబితా కింద అందుబాటులో ఉంది.'}>
+    <h2>{en ? 'Village map' : 'గ్రామ మ్యాప్'}</h2>
+    <button class="button button-forest map-open" type="button" hidden>{en ? 'Load OpenStreetMap' : 'ఓపెన్‌స్ట్రీట్‌మ్యాప్ తెరవండి'}</button>
+    <p role="status"></p>
+    <div class="map-canvas" aria-label={en ? 'Map of verified village locations' : 'ధృవీకరించిన గ్రామ ప్రదేశాల మ్యాప్'} role="region" hidden></div>
+    {points.map(({ data }) => (
+      <template data-point={data.section} data-latitude={data.coordinates?.latitude} data-longitude={data.coordinates?.longitude} data-name={data.title}>
+        <div class="map-popup">
+          {data.photo && <Image src={data.photo.image} alt={data.photo.alt} width={240} />}
+          <strong><a href={pagePath(language, data.page, data.slug)}>{data.title}</a></strong>
+          <p>{pages[data.page].sections.find(section => section.key === data.section)?.name[language]}</p>
+          <p>{data.summary}</p>
+          <a href={data.mapUrl}>{ui.directions[language]}</a>
+        </div>
+      </template>
+    ))}
+  </section>
+)}
+<script>
+  import type { Marker } from 'leaflet';
+
+  const section = document.querySelector<HTMLElement>('.village-map');
+  const canvas = section?.querySelector<HTMLDivElement>('.map-canvas');
+  const open = section?.querySelector<HTMLButtonElement>('.map-open');
+  const status = section?.querySelector<HTMLElement>('[role="status"]');
+  if (section && canvas && open && status) {
+    open.hidden = false;
+    open.addEventListener('click', async () => {
+      open.disabled = true;
+      try {
+        const [leaflet] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
+        canvas.hidden = false;
+        const map = leaflet.map(canvas, { scrollWheelZoom: false });
+        const tiles = leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.org/fixthemap">Report a map issue</a>'
+        }).addTo(map);
+        tiles.once('tileerror', () => { status.textContent = section.dataset.error ?? ''; });
+        const markers: { marker: Marker; category?: string }[] = [];
+        const icon = leaflet.divIcon({ className: 'map-pin', iconSize: [18, 18] });
+        for (const point of section.querySelectorAll<HTMLTemplateElement>('template[data-point]')) {
+          const marker = leaflet.marker([Number(point.dataset.latitude), Number(point.dataset.longitude)], {
+            icon, title: point.dataset.name
+          });
+          const popup = point.content.firstElementChild?.cloneNode(true);
+          if (popup instanceof HTMLElement) marker.bindPopup(popup);
+          markers.push({ marker, category: point.dataset.point });
+        }
+        const group = leaflet.featureGroup().addTo(map);
+        const show = (category?: string) => {
+          group.clearLayers();
+          for (const { marker, category: key } of markers) {
+            if (!category || category === key) group.addLayer(marker);
+          }
+          const bounds = group.getBounds();
+          if (bounds.isValid()) map.fitBounds(bounds, { maxZoom: 16, padding: [24, 24] });
+        };
+        const listing = section.closest('.record-listing');
+        show(listing?.querySelector<HTMLButtonElement>('[data-filter][aria-pressed="true"]')?.dataset.filter);
+        listing?.addEventListener('click', event => {
+          if (event.target instanceof HTMLButtonElement && event.target.hasAttribute('data-filter')) {
+            show(event.target.dataset.filter);
+          }
+        });
+        open.hidden = true;
+        canvas.focus();
+      } catch {
+        canvas.hidden = true;
+        status.textContent = section.dataset.error ?? '';
+        open.disabled = false;
+      }
+    });
+  }
+</script>

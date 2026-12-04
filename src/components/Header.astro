@@ -1,0 +1,60 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { pages, primaryPages, ui, type Language, type Page } from '../data/site';
+import { pagePath } from '../lib/urls';
+
+interface Props { language: Language; page?: Page; alternatePath: string }
+const { language, page, alternatePath } = Astro.props;
+const other = language === 'en' ? 'te' : 'en';
+const villagePages = ['leadership', 'directory', 'announcements'] as const;
+---
+<header class="site-header">
+  <div class="shell header-inner">
+    <Brand language={language} />
+    <button class="menu-toggle" hidden type="button" aria-controls="main-navigation" aria-expanded="false">
+      <Icon name="menu" size={20} /> {ui.menu[language]}
+    </button>
+    <nav id="main-navigation" class="main-nav" aria-label={language === 'en' ? 'Main navigation' : 'ప్రధాన నావిగేషన్'}>
+      <a href={pagePath(language)} aria-current={!page ? 'page' : undefined}>{ui.home[language]}</a>
+      {primaryPages.map(key => <a href={pagePath(language, key)} aria-current={key === page ? 'page' : undefined}>{pages[key].label[language]}</a>)}
+      <details class="nav-more">
+        <summary class:list={[villagePages.some(key => key === page) && 'current']}>{ui.more[language]} <Icon name="down" size={13} /></summary>
+        <div class="nav-dropdown">
+          {villagePages.map(key => <a href={pagePath(language, key)} aria-current={key === page ? 'page' : undefined}>{pages[key].label[language]}</a>)}
+        </div>
+      </details>
+    </nav>
+    <div class="header-actions">
+      <a class="search-link" href={pagePath(language, 'search')} aria-label={pages.search.label[language]} aria-current={page === 'search' ? 'page' : undefined}><Icon name="search" size={21} /></a>
+      <a class="language-link" href={alternatePath} lang={other} hreflang={other}>{other === 'te' ? ui.telugu[language] : ui.english[language]}</a>
+    </div>
+  </div>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const navigation = document.querySelector<HTMLElement>('#main-navigation');
+  if (button && navigation) {
+    button.hidden = false;
+    navigation.classList.add('enhanced-nav');
+    const setMenu = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      navigation.classList.toggle('mobile-open', open);
+    };
+    button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+    const more = navigation.querySelector('details');
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !more?.contains(event.target)) more?.removeAttribute('open');
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (more?.open) {
+        more.open = false;
+        more.querySelector('summary')?.focus();
+      } else if (button.getAttribute('aria-expanded') === 'true' && button.offsetParent) {
+        setMenu(false);
+        button.focus();
+      }
+    });
+  }
+</script>
