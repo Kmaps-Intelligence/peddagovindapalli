@@ -4,6 +4,6 @@ import { pagePath, sitePath } from '../lib/urls';
 const { language } = Astro.props as { language: Language };
 ---
 <a class="brand" href={pagePath(language)}>
-  <img src={sitePath('favicon.svg')} width="46" height="46" alt="" />
+  <img src={sitePath('logo.webp')} width="46" height="46" alt="" />
   <span><strong>{villageName[language]}</strong><small>{tagline[language]}</small></span>
 </a>
