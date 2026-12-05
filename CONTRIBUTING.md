@@ -1,5 +1,19 @@
 # Updating village content
 
+## Editing in the browser (Pages CMS)
+
+Editors with write access to this repository can add and change content without git:
+
+1. Open [app.pagescms.org](https://app.pagescms.org), sign in with GitHub and choose this repository.
+2. Pick a section in the sidebar, such as Gallery photos, Places or Leadership, and add or edit an entry.
+3. Create one entry for English and one for Telugu, with the **same slug**.
+4. Leave **Status** on *Draft* until the source and permissions are checked. Then set it to *Published* and fill in **Verified on** and **Source**.
+5. Resize photos to about 1600px wide before uploading. [Squoosh](https://squoosh.app) works in the browser, and WebP at about 80% quality is ideal.
+
+Each save is a commit to `main`, and the site rebuilds in about two minutes. If the **Actions** tab shows a red ✗, a required field is missing. Open the failed run to see which entry and field. The form fields are configured in [`.pages.yml`](.pages.yml).
+
+## Editing the files directly
+
 Put approved content in `src/content/records/` as Markdown. Create one file per language and use the same `page` and `slug` in each translation. The `section` keys are listed in `src/data/site.ts`. The example file is a draft.
 
 ```yaml

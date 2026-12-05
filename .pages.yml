@@ -1,0 +1,479 @@
+# Pages CMS configuration: edit site content at https://app.pagescms.org
+# Docs: https://pagescms.org/docs/configuration/
+#
+# Each section below maps to a folder in src/content/records/.
+# Every story needs two entries: one English (en) and one Telugu (te) with the same slug.
+# Section choices mirror src/data/site.ts. If you add a section there, add it here too.
+
+media:
+  - name: album
+    label: Gallery photos
+    input: src/assets/album
+    output: ../../../assets/album
+    extensions: [webp, jpg, jpeg, png]
+    rename: safe
+  - name: community
+    label: Other photos
+    input: src/assets/community
+    output: ../../../assets/community
+    extensions: [webp, jpg, jpeg, png]
+    rename: safe
+
+settings:
+  content:
+    # Keep any frontmatter keys this form doesn't show.
+    merge: true
+
+content:
+  # ───────────────────────────── Gallery ─────────────────────────────
+  - name: gallery
+    label: Gallery photos
+    type: collection
+    path: src/content/records/album
+    filename: '{fields.slug}-{fields.language}.md'
+    view: &view
+      primary: title
+      fields: [title, language, section, status]
+      search: [title, slug]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - &slug
+        name: slug
+        label: Slug (web address)
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+          message: Lowercase English letters, numbers and dashes only, e.g. temple-festival-2026
+        description: Use the same slug for the English and Telugu entries.
+      - &language
+        name: language
+        type: select
+        required: true
+        default: en
+        options:
+          values:
+            - { value: en, label: English }
+            - { value: te, label: Telugu / తెలుగు }
+      - name: page
+        type: string
+        hidden: true
+        default: gallery
+      - name: section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: village-life, label: Village life }
+            - { value: celebrations, label: Celebrations and heritage }
+            - { value: archive, label: Historical photographs }
+      - &title
+        name: title
+        type: string
+        required: true
+      - &summary
+        name: summary
+        type: text
+        required: true
+        description: One sentence shown in listings and search.
+      - &status
+        name: status
+        type: select
+        required: true
+        default: draft
+        description: Drafts stay hidden. Publish only after checking the source and permissions.
+        options:
+          values:
+            - { value: draft, label: Draft (hidden) }
+            - { value: published, label: Published }
+            - { value: archived, label: Archived }
+      - &verifiedOn
+        name: verifiedOn
+        label: Verified on
+        type: date
+        default: ''
+        description: Required to publish. The date an editor checked this information.
+        options: { format: yyyy-MM-dd }
+      - &source
+        name: source
+        type: string
+        description: Required to publish. Who supplied or confirmed this, e.g. "Community photo archive".
+      - &sourceUrl
+        name: sourceUrl
+        label: Source link
+        type: string
+        pattern:
+          regex: '^(https://.*)?$'
+          message: Must start with https://
+      - name: photo
+        type: object
+        required: true
+        fields:
+          - name: image
+            type: image
+            required: true
+            description: Resize to about 1600px wide (e.g. squoosh.app) before uploading.
+            options: { media: album }
+          - &alt
+            name: alt
+            label: Image description (for screen readers)
+            type: string
+            required: true
+          - &credit
+            name: credit
+            type: string
+            required: true
+          - &takenOn
+            name: takenOn
+            label: Taken on
+            type: date
+            default: ''
+            options: { format: yyyy-MM-dd }
+          - &approved
+            name: approved
+            label: Permission obtained to publish this photo
+            type: boolean
+            default: false
+      - &body
+        name: body
+        label: Body (optional)
+        type: rich-text
+
+  # ───────────────────────────── Places ─────────────────────────────
+  - name: places
+    label: Places
+    type: collection
+    path: src/content/records/places
+    filename: '{fields.slug}-{fields.language}.md'
+    view: *view
+    fields:
+      - *slug
+      - *language
+      - name: page
+        type: string
+        hidden: true
+        default: places
+      - name: section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: worship, label: Places of worship }
+            - { value: education, label: Education }
+            - { value: landmarks, label: Village landmarks }
+            - { value: coast, label: Coast and outdoors }
+      - *title
+      - *summary
+      - *status
+      - *verifiedOn
+      - *source
+      - *sourceUrl
+      - &location
+        name: location
+        type: string
+        description: Area or hamlet name. Required to publish a place.
+      - &mapUrl
+        name: mapUrl
+        label: Directions link
+        type: string
+        description: Required to publish a place. A Google Maps directions link (https://…).
+        pattern:
+          regex: '^(https://.*)?$'
+          message: Must start with https://
+      - &coordinates
+        name: coordinates
+        type: object
+        description: Optional map pin. In Google Maps, right-click the spot to copy these numbers.
+        fields:
+          - { name: latitude, type: number, options: { min: -85, max: 85 } }
+          - { name: longitude, type: number, options: { min: -180, max: 180 } }
+      - &photoCommunity
+        name: photo
+        type: object
+        fields:
+          - name: image
+            type: image
+            description: Resize to about 1600px wide (e.g. squoosh.app) before uploading.
+            options: { media: community }
+          - *alt
+          - *credit
+          - *takenOn
+          - *approved
+      - *body
+
+  # ───────────────────────────── Culture ─────────────────────────────
+  - name: culture
+    label: Culture
+    type: collection
+    path: src/content/records/culture
+    filename: '{fields.slug}-{fields.language}.md'
+    view: *view
+    fields:
+      - *slug
+      - *language
+      - name: page
+        type: string
+        hidden: true
+        default: culture
+      - name: section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: festivals, label: Festivals and celebrations }
+            - { value: customs, label: Customs and traditions }
+            - { value: events, label: Community calendar }
+      - *title
+      - *summary
+      - *status
+      - *verifiedOn
+      - *source
+      - *sourceUrl
+      - &eventDate
+        name: eventDate
+        label: Event date
+        type: date
+        default: ''
+        description: Required for Community calendar entries.
+        options: { format: yyyy-MM-dd }
+      - *location
+      - *photoCommunity
+      - &video
+        name: video
+        label: YouTube video
+        type: object
+        fields:
+          - name: youtubeId
+            label: YouTube video ID
+            type: string
+            description: The 11 characters after "v=" in the link, e.g. rpHXIX-4ouQ
+            pattern:
+              regex: '^([A-Za-z0-9_-]{11})?$'
+              message: Must be exactly 11 characters
+          - name: thumbnail
+            type: image
+            options: { media: community }
+      - *body
+
+  # ───────────────────────────── People ─────────────────────────────
+  - name: people
+    label: People
+    type: collection
+    path: src/content/records/people
+    filename: '{fields.slug}-{fields.language}.md'
+    view: *view
+    fields:
+      - *slug
+      - *language
+      - name: page
+        type: string
+        hidden: true
+        default: people
+      - name: section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: achievers, label: Village achievers }
+            - { value: memories, label: Elders and village memories }
+            - { value: community, label: Community contributions }
+      - *title
+      - *summary
+      - *status
+      - *verifiedOn
+      - *source
+      - *sourceUrl
+      - *photoCommunity
+      - *video
+      - *body
+
+  # ───────────────────────────── Leadership ─────────────────────────────
+  - name: leadership
+    label: Leadership
+    type: collection
+    path: src/content/records/leadership
+    filename: '{fields.slug}-{fields.language}.md'
+    view: *view
+    fields:
+      - *slug
+      - *language
+      - name: page
+        type: string
+        hidden: true
+        default: leadership
+      - name: section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: sarpanch, label: Sarpanch }
+            - { value: ward, label: Upa-Sarpanch and ward members }
+            - { value: administration, label: Panchayat administration }
+            - { value: panchayat, label: Gram Panchayat information }
+            - { value: works, label: Development works }
+            - { value: meetings, label: Gram Sabha and public meetings }
+            - { value: former, label: Former village leaders }
+      - *title
+      - *summary
+      - *status
+      - *verifiedOn
+      - *source
+      - *sourceUrl
+      - name: ward
+        type: string
+      - name: termStart
+        label: Term start
+        type: date
+        default: ''
+        options: { format: yyyy-MM-dd }
+      - name: termEnd
+        label: Term end
+        type: date
+        default: ''
+        description: After this date the person moves to Former village leaders.
+        options: { format: yyyy-MM-dd }
+      - name: projectStatus
+        label: Project status (development works)
+        type: select
+        options:
+          values:
+            - { value: proposed, label: Proposed }
+            - { value: in-progress, label: In progress }
+            - { value: completed, label: Completed }
+            - { value: on-hold, label: On hold }
+      - &attachmentUrl
+        name: attachmentUrl
+        label: Attachment link (PDF etc.)
+        type: string
+        pattern:
+          regex: '^(https://.*)?$'
+          message: Must start with https://
+      - *photoCommunity
+      - &publicContact
+        name: publicContact
+        label: Public contact
+        type: object
+        fields:
+          - { name: en, label: English, type: string }
+          - { name: te, label: Telugu, type: string }
+      - &contactApproved
+        name: contactApproved
+        label: Permission obtained to publish this contact
+        type: boolean
+        default: false
+      - *body
+
+  # ───────────────────────────── Announcements ─────────────────────────────
+  - name: announcements
+    label: Announcements
+    type: collection
+    path: src/content/records/announcements
+    filename: '{fields.slug}-{fields.language}.md'
+    view: *view
+    fields:
+      - *slug
+      - *language
+      - name: page
+        type: string
+        hidden: true
+        default: announcements
+      - name: section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: official, label: Official notices }
+            - { value: community, label: Community updates }
+            - { value: events, label: Upcoming events }
+      - *title
+      - *summary
+      - *status
+      - *verifiedOn
+      - *source
+      - *sourceUrl
+      - name: publishedAt
+        label: Published on
+        type: date
+        default: ''
+        description: Required for notices.
+        options: { format: yyyy-MM-dd }
+      - name: expiresOn
+        label: Expires on
+        type: date
+        default: ''
+        description: Required for active notices. After this date the notice moves to the archive.
+        options: { format: yyyy-MM-dd }
+      - *eventDate
+      - *location
+      - *attachmentUrl
+      - *body
+
+  # ───────────────────────────── Directory ─────────────────────────────
+  - name: directory
+    label: Directory
+    type: collection
+    path: src/content/records/directory
+    filename: '{fields.slug}-{fields.language}.md'
+    view: *view
+    fields:
+      - *slug
+      - *language
+      - name: page
+        type: string
+        hidden: true
+        default: directory
+      - name: section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: contacts, label: Public contacts }
+            - { value: schools, label: Schools and education }
+            - { value: facilities, label: Public facilities }
+            - { value: services, label: Government services }
+      - *title
+      - *summary
+      - *status
+      - *verifiedOn
+      - *source
+      - *sourceUrl
+      - *location
+      - *mapUrl
+      - *coordinates
+      - *publicContact
+      - *contactApproved
+      - *body
+
+  # ───────────────────────────── About ─────────────────────────────
+  - name: about
+    label: About the village
+    type: collection
+    path: src/content/records/about
+    filename: '{fields.slug}-{fields.language}.md'
+    view: *view
+    fields:
+      - *slug
+      - *language
+      - name: page
+        type: string
+        hidden: true
+        default: about
+      - name: section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: history, label: Village history }
+            - { value: geography, label: Geography and village facts }
+            - { value: timeline, label: Through the years }
+      - *title
+      - *summary
+      - *status
+      - *verifiedOn
+      - *source
+      - *sourceUrl
+      - *eventDate
+      - *photoCommunity
+      - *body
