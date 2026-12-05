@@ -8,6 +8,15 @@ const localized = z.object({ en: z.string().trim().min(1), te: z.string().trim()
 // Astro's YAML parser returns unquoted calendar dates as Date objects.
 const dateOnly = z.union([z.iso.date(), z.date().transform(date => date.toISOString().slice(0, 10))]);
 const safeUrl = z.url({ protocol: /^https$/ });
+// The web editor (Pages CMS) may save fields left empty as "", null or a group of empty values.
+// Treat those as missing so an unused optional field never fails the build.
+const isBlank = (value: unknown): boolean =>
+  value === null || value === undefined || value === false ||
+  (typeof value === 'string' && value.trim() === '') ||
+  (Array.isArray(value) && value.length === 0) ||
+  (typeof value === 'object' && !(value instanceof Date) && Object.values(value as object).every(isBlank));
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess(value => (isBlank(value) ? undefined : value), schema.optional());
 
 const records = defineCollection({
   loader: glob({
@@ -23,32 +32,32 @@ const records = defineCollection({
     title: z.string().trim().min(1),
     summary: z.string().trim().min(1),
     status: z.enum(['draft', 'published', 'archived']).default('draft'),
-    verifiedOn: dateOnly.optional(),
-    source: z.string().trim().min(1).optional(),
-    sourceUrl: safeUrl.optional(),
-    publishedAt: dateOnly.optional(),
-    eventDate: dateOnly.optional(),
-    expiresOn: dateOnly.optional(),
-    location: z.string().trim().min(1).optional(),
-    mapUrl: safeUrl.optional(),
-    coordinates: z.object({ latitude: z.number().min(-85).max(85), longitude: z.number().min(-180).max(180) }).optional(),
-    ward: z.string().trim().min(1).optional(),
-    termStart: dateOnly.optional(),
-    termEnd: dateOnly.optional(),
-    projectStatus: z.enum(['proposed', 'in-progress', 'completed', 'on-hold']).optional(),
-    attachmentUrl: safeUrl.optional(),
-    photo: z.object({
+    verifiedOn: optional(dateOnly),
+    source: optional(z.string().trim().min(1)),
+    sourceUrl: optional(safeUrl),
+    publishedAt: optional(dateOnly),
+    eventDate: optional(dateOnly),
+    expiresOn: optional(dateOnly),
+    location: optional(z.string().trim().min(1)),
+    mapUrl: optional(safeUrl),
+    coordinates: optional(z.object({ latitude: z.number().min(-85).max(85), longitude: z.number().min(-180).max(180) })),
+    ward: optional(z.string().trim().min(1)),
+    termStart: optional(dateOnly),
+    termEnd: optional(dateOnly),
+    projectStatus: optional(z.enum(['proposed', 'in-progress', 'completed', 'on-hold'])),
+    attachmentUrl: optional(safeUrl),
+    photo: optional(z.object({
       image: image(),
       alt: z.string().trim().min(1),
       credit: z.string().trim().min(1),
-      takenOn: dateOnly.optional(),
+      takenOn: optional(dateOnly),
       approved: z.boolean().default(false)
-    }).optional(),
-    video: z.object({
+    })),
+    video: optional(z.object({
       youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
       thumbnail: image()
-    }).optional(),
-    publicContact: localized.optional(),
+    })),
+    publicContact: optional(localized),
     contactApproved: z.boolean().default(false)
   }).superRefine((entry, context) => {
     const require = (condition: unknown, field: string, message: string) => {
