@@ -11,7 +11,7 @@ const groups = [
   {
     id: 'elected-representatives',
     title: en ? 'Elected representatives' : 'ఎన్నికైన ప్రతినిధులు',
-    sections: ['sarpanch', 'ward'],
+    sections: ['sarpanch', 'upa-sarpanch', 'ward'],
     empty: en ? 'Verified details for the Sarpanch, Upa-Sarpanch and ward members will appear here.' : 'సర్పంచ్, ఉప సర్పంచ్, వార్డు సభ్యుల ధృవీకరించిన వివరాలు ఇక్కడ కనిపిస్తాయి.'
   },
   {
@@ -27,31 +27,45 @@ const groups = [
     empty: en ? 'Confirmed names and terms of former village leaders will appear here.' : 'మాజీ గ్రామ నాయకుల ధృవీకరించిన పేర్లు, పదవీకాలాలు ఇక్కడ కనిపిస్తాయి.'
   }
 ];
+// Shown next to each other in one row, above the other roles of their group.
+const pairedRoles = ['sarpanch', 'upa-sarpanch'];
 const archivedRepresentatives = records.filter(entry =>
   groups[0].sections.includes(entry.data.section) && isArchived(entry)
 );
 const archivedCivicRecords = records.filter(entry =>
   groups[1].sections.includes(entry.data.section) && isArchived(entry)
 );
+// Only groups with something to show are rendered, so the page never lists empty placeholders.
+const visibleGroups = groups.map(group => ({
+  ...group,
+  sections: pages.leadership.sections.filter(section => group.sections.includes(section.key)).map(section => ({
+    ...section,
+    records: records.filter(entry => entry.data.section === section.key && (section.key === 'former' || !isArchived(entry)))
+  }))
+})).filter(group => group.sections.some(section => section.records.length) ||
+  (group.id === 'former-representatives' && archivedRepresentatives.length > 0));
 ---
-<nav aria-label={en ? 'On this page' : 'ఈ పేజీలో'} class="leadership-jump">
-  {groups.map(group => <a href={`#${group.id}`}>{group.title}</a>)}
-</nav>
+{visibleGroups.length > 1 && (
+  <nav aria-label={en ? 'On this page' : 'ఈ పేజీలో'} class="leadership-jump">
+    {visibleGroups.map(group => <a href={`#${group.id}`}>{group.title}</a>)}
+  </nav>
+)}
 <div class="leadership-entries">
-  {groups.map(group => {
-    const sections = pages.leadership.sections.filter(section => group.sections.includes(section.key)).map(section => ({
-      ...section,
-      records: records.filter(entry => entry.data.section === section.key && (section.key === 'former' || !isArchived(entry)))
-    }));
-    const hasEntries = sections.some(section => section.records.length) ||
-      (group.id === 'former-representatives' && archivedRepresentatives.length > 0);
-    return (
+  {visibleGroups.map(({ sections, ...group }) => (
       <section id={group.id} class="leadership-group">
         <h2>{group.title}</h2>
-        {hasEntries ? (
-          <>
-            {sections.filter(section => section.records.length).map(section => (
-              <div class:list={['leadership-role', section.key === 'sarpanch' && 'leadership-primary']}>
+            {sections.some(section => pairedRoles.includes(section.key) && section.records.length) && (
+              <div class="leadership-pair">
+                {sections.filter(section => pairedRoles.includes(section.key) && section.records.length).map(section => (
+                  <div class="leadership-role leadership-primary">
+                    <h3>{section.name[language]}</h3>
+                    <div class="record-grid">{section.records.map(entry => <RecordCard {entry} {language} headingLevel="h4" />)}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {sections.filter(section => !pairedRoles.includes(section.key) && section.records.length).map(section => (
+              <div class="leadership-role">
                 {section.key !== 'former' && <h3>{section.name[language]}</h3>}
                 <div class="record-grid">{section.records.map(entry => <RecordCard {entry} {language} headingLevel={section.key === 'former' ? 'h3' : 'h4'} />)}</div>
               </div>
@@ -59,11 +73,8 @@ const archivedCivicRecords = records.filter(entry =>
             {group.id === 'former-representatives' && archivedRepresentatives.length > 0 && (
               <div class="record-grid">{archivedRepresentatives.map(entry => <RecordCard {entry} {language} />)}</div>
             )}
-          </>
-        ) : <p>{group.empty}</p>}
       </section>
-    );
-  })}
+  ))}
   {archivedCivicRecords.length > 0 && (
     <section class="leadership-group">
       <h2>{en ? 'Panchayat archive' : 'పంచాయతీ పాత రికార్డులు'}</h2>

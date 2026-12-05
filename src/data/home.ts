@@ -14,7 +14,7 @@ export const home = {
     te: 'సంప్రదాయాలు నిలిచే, జ్ఞాపకాలను పదిలంగా దాచుకునే, తరతరాలు కలిసుండే మన ఊరు.'
   },
   explore: { en: 'Explore our village', te: 'మన ఊరిని తెలుసుకోండి' },
-  discover: { en: 'Discover our heritage', te: 'మన వారసత్వాన్ని తెలుసుకోండి' },
+  discover: { en: 'Discover our places', te: 'మన ప్రదేశాలు చూడండి' },
   story: { en: 'A village with a story', te: 'ఒక ఊరు, ఒక కథ' },
   storyTitle: { en: 'A little place, a big heart.', te: 'చిన్న ఊరు, పెద్ద మనసు.' },
   storyBody: {
@@ -23,10 +23,16 @@ export const home = {
   },
   storyLink: { en: 'Discover our story', te: 'మన కథను తెలుసుకోండి' },
   entries: [
-    { page: 'places', name: { en: 'Our heritage', te: 'మన వారసత్వం' }, icon: 'heritage' },
-    { page: 'culture', name: { en: 'Our traditions', te: 'మన సంప్రదాయాలు' }, icon: 'culture' },
-    { page: 'people', name: { en: 'Our people', te: 'మన ప్రజలు' }, icon: 'people' },
-    { page: 'gallery', name: { en: 'Our memories', te: 'మన జ్ఞాపకాలు' }, icon: 'gallery' }
+    { page: 'places', name: { en: 'Our places', te: 'మన ప్రదేశాలు' }, icon: 'heritage',
+      text: { en: 'Temples, the school, beaches and the river mouth', te: 'ఆలయాలు, పాఠశాల, బీచ్‌లు, నదీ సంగమం' } },
+    { page: 'culture', name: { en: 'Our traditions', te: 'మన సంప్రదాయాలు' }, icon: 'culture',
+      text: { en: 'Moharram, Gandham and temple festivals', te: 'మొహర్రం, గంధం, ఆలయ పండుగలు' } },
+    { page: 'people', name: { en: 'Our people', te: 'మన ప్రజలు' }, icon: 'people',
+      text: { en: 'Achievers, elders and their memories', te: 'ప్రతిభావంతులు, పెద్దలు, వారి జ్ఞాపకాలు' } },
+    { page: 'gallery', name: { en: 'Our memories', te: 'మన జ్ఞాపకాలు' }, icon: 'gallery',
+      text: { en: 'Photos of village life and celebrations', te: 'గ్రామ జీవనం, వేడుకల చిత్రాలు' } },
+    { page: 'leadership', name: { en: 'Our leaders', te: 'మన నాయకులు' }, icon: 'people',
+      text: { en: 'The Sarpanch, Upa-Sarpanch and ward members', te: 'సర్పంచ్, ఉప సర్పంచ్, వార్డు సభ్యులు' } }
   ],
   memoryTitle: { en: 'Memories that connect us', te: 'మనల్ని కలిపే జ్ఞాపకాలు' },
   memoryBody: {

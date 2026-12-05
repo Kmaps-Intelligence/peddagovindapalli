@@ -2,16 +2,15 @@
 slug: uppala-prabhakar
 language: en
 page: leadership
-section: ward
+section: upa-sarpanch
 title: Uppala Prabhakar
-summary: Upa-Sarpanch
+summary: Upa-Sarpanch of Pedda Govinda Palli.
 status: published
 verifiedOn: 2026-12-05
-source: Ahmad
+source: Confirmed for this site by a project contributor
 photo:
   image: ../../../assets/community/smiling-man-in-pink-shirt-portrait.webp
-  alt: Prabhakar Photo
-  credit: Prabhakar
+  alt: Portrait of Uppala Prabhakar.
+  credit: Portrait supplied for the village website
   approved: true
-contactApproved: true
 ---

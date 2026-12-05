@@ -1,9 +1,11 @@
 ---
 import Brand from './Brand.astro';
-import { pages, type Language } from '../data/site';
+import { pages, primaryPages, villagePages, type Language } from '../data/site';
+import { shownPages } from '../lib/records';
 import { pagePath } from '../lib/urls';
 const { language, alternatePath } = Astro.props as { language: Language; alternatePath: string };
 const en = language === 'en';
+const shown = await shownPages();
 ---
 <footer class="site-footer">
   <div class="shell">
@@ -14,11 +16,11 @@ const en = language === 'en';
       </div>
       <div>
         <h2>{en ? 'Explore' : 'తెలుసుకోండి'}</h2>
-        <ul>{(['about', 'places', 'culture', 'people', 'gallery'] as const).map(page => <li><a href={pagePath(language, page)}>{pages[page].label[language]}</a></li>)}</ul>
+        <ul>{primaryPages.filter(page => shown.has(page)).map(page => <li><a href={pagePath(language, page)}>{pages[page].label[language]}</a></li>)}</ul>
       </div>
       <div>
         <h2>{en ? 'Village information' : 'గ్రామ సమాచారం'}</h2>
-        <ul>{(['leadership', 'directory', 'announcements', 'contribute'] as const).map(page => <li><a href={pagePath(language, page)}>{pages[page].label[language]}</a></li>)}</ul>
+        <ul>{[...villagePages, 'contribute' as const].filter(page => shown.has(page)).map(page => <li><a href={pagePath(language, page)}>{pages[page].label[language]}</a></li>)}</ul>
       </div>
     </div>
     <div class="footer-base">

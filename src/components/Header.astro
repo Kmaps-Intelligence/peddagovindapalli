@@ -1,13 +1,16 @@
 ---
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
-import { pages, primaryPages, ui, type Language, type Page } from '../data/site';
+import { pages, primaryPages, ui, villagePages as allVillagePages, type Language, type Page } from '../data/site';
+import { shownPages } from '../lib/records';
 import { pagePath } from '../lib/urls';
 
-interface Props { language: Language; page?: Page; alternatePath: string }
-const { language, page, alternatePath } = Astro.props;
+interface Props { language: Language; page?: Page; alternatePath: string; homeCurrent?: boolean }
+const { language, page, alternatePath, homeCurrent = !page } = Astro.props;
 const other = language === 'en' ? 'te' : 'en';
-const villagePages = ['leadership', 'directory', 'announcements'] as const;
+const shown = await shownPages();
+const mainPages = primaryPages.filter(key => shown.has(key));
+const villagePages = allVillagePages.filter(key => shown.has(key));
 ---
 <header class="site-header">
   <div class="shell header-inner">
@@ -16,14 +19,14 @@ const villagePages = ['leadership', 'directory', 'announcements'] as const;
       <Icon name="menu" size={20} /> {ui.menu[language]}
     </button>
     <nav id="main-navigation" class="main-nav" aria-label={language === 'en' ? 'Main navigation' : 'ప్రధాన నావిగేషన్'}>
-      <a href={pagePath(language)} aria-current={!page ? 'page' : undefined}>{ui.home[language]}</a>
-      {primaryPages.map(key => <a href={pagePath(language, key)} aria-current={key === page ? 'page' : undefined}>{pages[key].label[language]}</a>)}
-      <details class="nav-more">
+      <a href={pagePath(language)} aria-current={homeCurrent ? 'page' : undefined}>{ui.home[language]}</a>
+      {mainPages.map(key => <a href={pagePath(language, key)} aria-current={key === page ? 'page' : undefined}>{pages[key].label[language]}</a>)}
+      {villagePages.length > 0 && <details class="nav-more">
         <summary class:list={[villagePages.some(key => key === page) && 'current']}>{ui.more[language]} <Icon name="down" size={13} /></summary>
         <div class="nav-dropdown">
           {villagePages.map(key => <a href={pagePath(language, key)} aria-current={key === page ? 'page' : undefined}>{pages[key].label[language]}</a>)}
         </div>
-      </details>
+      </details>}
     </nav>
     <div class="header-actions">
       <a class="search-link" href={pagePath(language, 'search')} aria-label={pages.search.label[language]} aria-current={page === 'search' ? 'page' : undefined}><Icon name="search" size={21} /></a>

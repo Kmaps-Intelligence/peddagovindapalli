@@ -1,13 +1,14 @@
 ---
 import { pageKeys, pages, type Language } from '../data/site';
-import { recordsFor } from '../lib/records';
+import { recordsFor, shownPages } from '../lib/records';
 import { pagePath } from '../lib/urls';
 
 const { language } = Astro.props as { language: Language };
 const en = language === 'en';
-const records = await recordsFor(language);
+const shown = await shownPages();
+const records = (await recordsFor(language)).filter(({ data }) => shown.has(data.page));
 const index = [
-  ...pageKeys.filter(page => page !== 'search').map(page => ({
+  ...pageKeys.filter(page => page !== 'search' && shown.has(page)).map(page => ({
     title: pages[page].title[language],
     description: pages[page].description[language],
     terms: [pages[page].label[language], ...pages[page].sections.map(section => section.name[language])].join(' '),

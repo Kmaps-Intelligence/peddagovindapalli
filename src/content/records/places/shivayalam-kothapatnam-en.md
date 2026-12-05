@@ -4,7 +4,7 @@ language: en
 page: places
 section: worship
 title: "Shivayalam, Kothapatnam"
-summary: "A Shiva temple in Kothapatnam, listed on Google Maps as Sivalayam."
+summary: "The Shiva temple (Sivalayam) in neighbouring Kothapatnam, the panchayat village."
 status: published
 verifiedOn: '2026-12-04'
 source: "Google Maps listing shared by a project contributor"

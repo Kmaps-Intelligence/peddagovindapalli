@@ -1,14 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import MapEmbed from '../../../components/MapEmbed.astro';
 import YouTubeVideo from '../../../components/YouTubeVideo.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { pages, ui } from '../../../data/site';
-import { formatDate, isArchived, publishedRecords, type RecordEntry } from '../../../lib/records';
+import { hiddenPages, pages, ui } from '../../../data/site';
+import { formatDate, isArchived, publishedRecords, recordsFor, type RecordEntry } from '../../../lib/records';
 import { pagePath } from '../../../lib/urls';
 
 export async function getStaticPaths() {
-  const entries = await publishedRecords();
+  const entries = (await publishedRecords()).filter(({ data }) => !hiddenPages.includes(data.page));
   const keys = new Set(entries.map(({ data }) => `${data.language}/${data.page}/${data.slug}`));
   return entries.map(entry => {
     const { language, page, slug } = entry.data;
@@ -26,6 +27,18 @@ const other = en ? 'te' : 'en';
 const { Content } = await render(entry);
 const category = pages[page].sections.find(section => section.key === data.section)?.name[language];
 const archived = isArchived(entry);
+// Civic pages keep a full verification table; elsewhere the source is a quiet caption.
+const civic = ['leadership', 'directory', 'announcements'].includes(page);
+const provenance = [
+  data.source && { label: ui.source[language], text: data.source, href: data.sourceUrl },
+  data.verifiedOn && { label: ui.verified[language], text: formatDate(data.verifiedOn, language) }
+].filter(Boolean) as { label: string; text: string; href?: string }[];
+// Previous and next photos, in gallery order.
+const album = page === 'gallery' ? (await recordsFor(language, 'gallery')).filter(item => !isArchived(item)) : [];
+const albumIndex = album.findIndex(item => item.data.slug === slug);
+const previous = albumIndex > 0 ? album[albumIndex - 1] : undefined;
+const next = albumIndex >= 0 && albumIndex < album.length - 1 ? album[albumIndex + 1] : undefined;
+const mapsLink = data.sourceUrl?.startsWith('https://www.google.com/maps') ? data.sourceUrl : undefined;
 const projectStatuses = {
   proposed: { en: 'Proposed', te: 'ప్రతిపాదించారు' },
   'in-progress': { en: 'In progress', te: 'కొనసాగుతోంది' },
@@ -35,7 +48,7 @@ const projectStatuses = {
 ---
 <BaseLayout {language} {page} title={data.title} description={data.summary} path={pagePath(language, page, slug)}
   alternatePath={pagePath(other, page, hasTranslation ? slug : undefined)} {hasTranslation}>
-  <header class="page-banner">
+  <header class="page-banner record-banner">
     <div class="shell narrow">
       <a class="breadcrumb" href={pagePath(language, page)}>{pages[page].label[language]}</a>
       <p class="eyebrow">{category}{archived && <> · {en ? 'Archived' : 'పాత నమోదు'}</>}</p>
@@ -45,7 +58,7 @@ const projectStatuses = {
   </header>
   <article class="shell narrow page-body record-detail">
     {!hasTranslation && <p class="translation-note">{en ? 'This entry is currently available in English.' : 'ఈ సమాచారం ప్రస్తుతం తెలుగులో అందుబాటులో ఉంది.'}</p>}
-    {data.photo && <figure class:list={[page === 'leadership' && 'profile-portrait']}><Image src={data.photo.image} alt={data.photo.alt} widths={[480, 768, 1200]} sizes="(max-width: 760px) 92vw, 740px" /><figcaption>{data.photo.takenOn && <><time datetime={data.photo.takenOn}>{formatDate(data.photo.takenOn, language)}</time> · </>}{data.photo.credit}</figcaption></figure>}
+    {data.photo && <figure class:list={[page === 'leadership' && 'profile-portrait']}><Image src={data.photo.image} alt={data.photo.alt} widths={[480, 768, 1200]} sizes="(max-width: 760px) 92vw, 740px" priority /><figcaption>{data.photo.takenOn && <><time datetime={data.photo.takenOn}>{formatDate(data.photo.takenOn, language)}</time> · </>}{data.photo.credit}</figcaption></figure>}
     {data.video && <YouTubeVideo video={data.video} title={data.title} {language} />}
     <div class="prose"><Content /></div>
     <dl class="record-meta">
@@ -57,14 +70,29 @@ const projectStatuses = {
       {data.publishedAt && <div><dt>{ui.published[language]}</dt><dd><time datetime={data.publishedAt}>{formatDate(data.publishedAt, language)}</time></dd></div>}
       {data.eventDate && <div><dt>{en ? 'Event date' : 'కార్యక్రమ తేదీ'}</dt><dd><time datetime={data.eventDate}>{formatDate(data.eventDate, language)}</time></dd></div>}
       {data.expiresOn && <div><dt>{en ? 'Expiry date' : 'గడువు తేదీ'}</dt><dd><time datetime={data.expiresOn}>{formatDate(data.expiresOn, language)}</time></dd></div>}
-      {data.verifiedOn && <div><dt>{ui.verified[language]}</dt><dd><time datetime={data.verifiedOn}>{formatDate(data.verifiedOn, language)}</time></dd></div>}
-      {data.source && <div><dt>{ui.source[language]}</dt><dd>{data.sourceUrl ? <a href={data.sourceUrl}>{data.source}</a> : data.source}</dd></div>}
+      {civic && data.verifiedOn && <div><dt>{ui.verified[language]}</dt><dd><time datetime={data.verifiedOn}>{formatDate(data.verifiedOn, language)}</time></dd></div>}
+      {civic && data.source && <div><dt>{ui.source[language]}</dt><dd>{data.sourceUrl ? <a href={data.sourceUrl}>{data.source}</a> : data.source}</dd></div>}
       {data.publicContact && <div><dt>{en ? 'Public contact' : 'ప్రజా సంప్రదింపు వివరాలు'}</dt><dd>{data.publicContact[language]}</dd></div>}
     </dl>
+    {data.coordinates && (
+      <MapEmbed {language} query={`${data.coordinates.latitude},${data.coordinates.longitude}`} zoom={16}
+        title={en ? `Map of ${data.title}` : `${data.title} మ్యాప్`} placeUrl={mapsLink} />
+    )}
+    {!civic && provenance.length > 0 && (
+      <p class="record-provenance">
+        {provenance.map(({ label, text, href }, index) => <>{index > 0 && ' · '}{label}: {href ? <a href={href}>{text}</a> : text}</>)}
+      </p>
+    )}
     <div class="actions">
       {data.mapUrl && <a class="button button-forest" href={data.mapUrl}>{ui.directions[language]}</a>}
       {data.attachmentUrl && <a class="text-link" href={data.attachmentUrl}>{en ? 'View attached document' : 'జతచేసిన పత్రం చూడండి'}</a>}
       <a class="text-link" href={pagePath(language, 'contribute')}>{en ? 'Suggest a correction' : 'సవరణ సూచించండి'}</a>
     </div>
+    {(previous || next) && (
+      <nav class="record-pager" aria-label={en ? 'More photos' : 'మరిన్ని చిత్రాలు'}>
+        {previous ? <a href={pagePath(language, page, previous.data.slug)}><span>{en ? '← Previous' : '← మునుపటిది'}</span>{previous.data.title}</a> : <span />}
+        {next && <a class="next" href={pagePath(language, page, next.data.slug)}><span>{en ? 'Next →' : 'తదుపరిది →'}</span>{next.data.title}</a>}
+      </nav>
+    )}
   </article>
 </BaseLayout>

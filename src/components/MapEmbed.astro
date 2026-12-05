@@ -1,0 +1,45 @@
+---
+import { ui, type Language } from '../data/site';
+
+interface Props {
+  language: Language;
+  /** A place name or "latitude,longitude" for Google Maps to show. */
+  query: string;
+  title: string;
+  zoom?: number;
+  placeUrl?: string;
+  directionsUrl?: string;
+}
+const { language, query, title, zoom = 14, placeUrl, directionsUrl } = Astro.props;
+const en = language === 'en';
+const embed = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&hl=${language}&output=embed`;
+const openUrl = placeUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+---
+<figure class="map-embed" data-src={embed} data-title={title}>
+  <div class="map-embed-frame">
+    <button class="button button-forest" type="button" hidden>{en ? 'Show on Google Maps' : 'గూగుల్ మ్యాప్స్‌లో చూపించండి'}</button>
+    <p>{en ? 'The map loads from Google when you select the button.' : 'బటన్ నొక్కినప్పుడు మాత్రమే గూగుల్ నుంచి మ్యాప్ లోడ్ అవుతుంది.'}</p>
+  </div>
+  <figcaption>
+    <a class="text-link" href={openUrl}>{en ? 'Open in Google Maps' : 'గూగుల్ మ్యాప్స్‌లో తెరవండి'}</a>
+    {directionsUrl && <a class="text-link" href={directionsUrl}>{ui.directions[language]}</a>}
+  </figcaption>
+</figure>
+<script>
+  // The map is only requested from Google after the visitor asks for it.
+  for (const figure of document.querySelectorAll<HTMLElement>('.map-embed')) {
+    const frame = figure.querySelector('.map-embed-frame');
+    const button = frame?.querySelector('button');
+    if (!frame || !button || !figure.dataset.src) continue;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const map = document.createElement('iframe');
+      map.src = figure.dataset.src ?? '';
+      map.title = figure.dataset.title ?? '';
+      map.referrerPolicy = 'no-referrer-when-downgrade';
+      map.allowFullscreen = true;
+      frame.replaceChildren(map);
+      map.focus();
+    });
+  }
+</script>
