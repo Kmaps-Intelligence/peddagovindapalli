@@ -39,7 +39,9 @@ const fullTitle = title === villageName[language] ? title : `${title} | ${villag
     <meta name="description" content={description} />
     <meta name="theme-color" content="#203b2b" />
     {noIndex && <meta name="robots" content="noindex" />}
-    <link rel="icon" href={sitePath('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={sitePath('favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="icon" href={sitePath('favicon-16.png')} sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href={sitePath('apple-touch-icon.png')} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={language} href={canonical} />
     {hasTranslation && <link rel="alternate" hreflang={other} href={alternate} />}
