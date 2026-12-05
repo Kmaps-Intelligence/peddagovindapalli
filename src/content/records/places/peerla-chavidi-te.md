@@ -9,11 +9,20 @@ status: "published"
 verifiedOn: "2026-12-05"
 source: "యూట్యూబ్‌లో అహ్మద్ షేక్"
 sourceUrl: "https://www.youtube.com/@DrShaikAhmad"
-mapUrl: "https://www.google.com/maps/dir/?api=1&destination=14.0798958%2C80.1085615"
+mapUrl: "https://www.google.com/maps/dir/?api=1&destination=14.07995%2C80.108453"
 video:
   youtubeId: "a-Tv67Nfylg"
   thumbnail: "../../../assets/community/moharram-gunam-fire-walk-video.webp"
+coordinates:
+  latitude: 14.07995
+  longitude: 80.108453
 location: "పెద్ద గోవిందపల్లి"
+photo:
+  image: "../../../assets/album/2025-07-06-peers-at-the-peerla-chavidi.webp"
+  alt: "మొహర్రం 2025 సమయంలో పీర్ల చావిడిలో తెల్లని పూలు, రంగుల వస్త్రాలతో అలంకరించిన పొడవైన పీర్లు."
+  credit: "అహ్మద్ షేక్"
+  takenOn: "2025-07-06"
+  approved: true
 ---
 
 పీర్ల చావిడికి శతాబ్దాల చరిత్ర, వారసత్వం ఉన్నాయి. ఇక్కడి **పీర్లను** **ఆర్కాట్ నవాబు** ఇచ్చారు. ఆనాటి నుంచి ఇక్కడ మొహర్రం జరుపుకుంటున్నారు.

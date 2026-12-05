@@ -162,7 +162,7 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
 .lightbox button { padding: .45rem .75rem; border: 1px solid var(--rule); cursor: pointer; }
 .lightbox img { width: auto; max-height: 75vh; object-fit: contain; }
 .record-detail figure { margin-bottom: 1.8rem; }
-.record-detail figure img { height: auto; }
+.record-detail figure img { width: 100%; height: auto; max-height: 78vh; object-fit: contain; }
 .translation-note { font-size: .9rem; color: var(--muted); }
 .record-meta { border-block: 1px solid var(--rule); display: grid; gap: .5rem; padding-block: 1rem; margin-block: 1.5rem; }
 .record-meta div { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: .8rem; }
@@ -210,7 +210,7 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
   .nav-more { width: 100%; }
   .nav-dropdown { position: static; box-shadow: none; }
   .hero { min-height: 34rem; }
-  .hero-media { object-position: 38% center; }
+  .hero-media { object-position: 62% center; }
   .hero::after { background: linear-gradient(90deg, #122519ed, #12251980 73%, #12251940), linear-gradient(0deg, #122519ab, transparent 45%); }
   .hero-inner { padding-block: 3.6rem 4.6rem; }
   .hero h1 { font-size: clamp(2.9rem, 13vw, 5.6rem); }

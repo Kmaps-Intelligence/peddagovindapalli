@@ -1,10 +1,11 @@
 export const homepagePhoto = {
-  source: 'https://lh3.googleusercontent.com/grass-cs/AABkmLeJn4SJP-pGzbvkHTMjmH3AAHj-hTukRL_a95PfxB6QKnwTC3-OROJPqC_W3ZNRwHurO5bw6nxA2bfomIt5FfCqIAvFmyjdQlNWpFZF_VPecbNZPL3IOklWP_sQkwAD71wuH2RPtQ=w1600',
+  // The Vinayaka Temple lit up after Vinayaka Chavithi, 28 August 2025, photo by Ahmad Shaik.
+  place: 'vinayaka-temple',
   alt: {
-    en: 'A white temple and a statue in its courtyard at sunset',
-    te: 'సూర్యాస్తమయ సమయంలో తెల్లని ఆలయం, ప్రాంగణంలో విగ్రహం'
+    en: 'The Vinayaka Temple gate and tower lit with strings of lights at night',
+    te: 'రాత్రి వేళ దీపాల తోరణాలతో వెలిగిపోతున్న వినాయక ఆలయ ద్వారం, గోపురం'
   },
-  sourceLabel: { en: 'Photo source', te: 'ఫోటో మూలం' }
+  caption: { en: 'Vinayaka Temple · Ahmad Shaik', te: 'వినాయక ఆలయం · అహ్మద్ షేక్' }
 } as const;
 
 export const home = {

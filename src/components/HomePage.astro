@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import heroPhoto from '../assets/homepage-temple-photo.webp';
+import heroPhoto from '../assets/album/2025-08-28-vinayaka-temple-lights.webp';
 import Icon from './Icon.astro';
 import RecordCard from './RecordCard.astro';
 import RecordGrid from './RecordGrid.astro';
@@ -48,7 +48,7 @@ const titles = {
         </div>
       </div>
     </div>
-    <a class="hero-credit" href={homepagePhoto.source}>{homepagePhoto.sourceLabel[language]}</a>
+    <a class="hero-credit" href={pagePath(language, 'places', homepagePhoto.place)}>{homepagePhoto.caption[language]}</a>
   </section>
 
   <section class="shell home-story" aria-labelledby="story-title">

@@ -9,7 +9,8 @@ const { entry, language, headingLevel: Heading = 'h3' } = Astro.props;
 const { data } = entry;
 const category = pages[data.page].sections.find(section => section.key === data.section)?.name[language];
 const thumbnail = data.photo?.image ?? data.video?.thumbnail;
-const displayDate = data.eventDate ?? data.photo?.takenOn ?? data.publishedAt;
+// A photo's date only describes gallery entries; on other pages it would read as the place's date.
+const displayDate = data.eventDate ?? (data.page === 'gallery' ? data.photo?.takenOn : undefined) ?? data.publishedAt;
 ---
 <article class="record-card">
   <a href={pagePath(language, data.page, data.slug)}>

@@ -16,7 +16,7 @@ coordinates:
 location: "Srinivasa Sathram, near Kothapatnam"
 ---
 
-Srinivasa Sathram Beach is one of the two popular beaches near the village, along with [Govinda Palli Palem Beach](/en/places/govindapalli-palem-beach/). Many people visit after the **Muthyalamma Jathara**.
+Srinivasa Sathram Beach is one of the two popular beaches near the village, along with [Govinda Palli Palem Beach](/en/places/govindapalli-palem-beach/). Many people visit after the [Muthyalamma Jathara](/en/culture/muthyalamma-jathara/). Each year the village's [Vinayaka](/en/culture/vinayaka-chavithi/) idol is immersed in the sea here.
 
 ## Photos on Google Maps
 

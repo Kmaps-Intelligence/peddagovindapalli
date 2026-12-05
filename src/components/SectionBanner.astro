@@ -8,6 +8,7 @@ interface Props { language: Language; page: Page }
 const { language, page } = Astro.props;
 const config = pages[page];
 const galleryCovers: Partial<Record<Page, string>> = {
+  about: 'fields-north-of-the-village',
   places: 'weathered-stone-entrance',
   culture: 'shrine-with-flower-garlands',
   gallery: 'illuminated-archway',
