@@ -12,7 +12,7 @@ export function pagePath(language: Language, page?: Page, id?: string) {
 
 // The contribution form (e.g. a Google Form). Paste its link here, or set the
 // PUBLIC_CONTRIBUTION_URL variable in the repository's GitHub settings, which takes priority.
-const contributionFormUrl = '';
+const contributionFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSekY9wO2ZXcqGCEnmgY29uz64-RekswOhdvwK49qpzMLGQ0jw/viewform';
 
 export function publicFormUrl() {
   const value = import.meta.env.PUBLIC_CONTRIBUTION_URL || contributionFormUrl;
