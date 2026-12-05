@@ -23,25 +23,26 @@ const photo = cover?.photo;
 const art = photo
   ? { image: photo.image, alt: photo.alt }
   : illustrationKey && { image: illustrations[illustrationKey].image, alt: illustrations[illustrationKey].alt[language] };
+// Where each banner image is anchored when cropped to the wide banner (CSS object-position).
+const focus: Partial<Record<Page, string>> = {
+  people: 'center 30%'
+};
 ---
 <section class:list={['page-banner', art && 'page-banner-illustrated']}>
-  <div class:list={['shell', art ? 'page-banner-grid' : 'narrow']}>
+  {art && (
+    <Image src={art.image} alt={art.alt} widths={[640, 960, 1280, 1600, 1920]} sizes="100vw"
+      class="page-banner-media" style={focus[page] && `object-position: ${focus[page]}`} priority />
+  )}
+  <div class:list={['shell', !art && 'narrow']}>
     <div class="page-banner-copy">
       <a class="breadcrumb" href={pagePath(language)}>{ui.home[language]}</a>
       <h1>{config.title[language]}</h1>
       <p>{config.description[language]}</p>
     </div>
-    {art && (
-      <figure class="section-illustration">
-        <Image src={art.image} alt={art.alt} widths={[480, 720, 1040]} sizes="(max-width: 740px) 92vw, 42vw" class:list={[page === 'people' && photo && 'reunion-cover']} priority />
-        <figcaption>
-          {photo && cover ? (
-            <a href={pagePath(language, 'gallery', cover.slug)}>
-              {photo.takenOn ? <time datetime={photo.takenOn}>{formatDate(photo.takenOn, language)}</time> : photo.credit}
-            </a>
-          ) : ui.illustration[language]}
-        </figcaption>
-      </figure>
-    )}
   </div>
+  {art && (photo && cover ? (
+    <a class="hero-credit" href={pagePath(language, 'gallery', cover.slug)}>
+      {photo.takenOn ? <time datetime={photo.takenOn}>{formatDate(photo.takenOn, language)}</time> : photo.credit}
+    </a>
+  ) : <span class="hero-credit">{ui.illustration[language]}</span>)}
 </section>

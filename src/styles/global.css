@@ -238,27 +238,25 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
 .map-popup img { width: 100%; height: auto; margin-bottom: .35rem; }
 .map-popup a { text-decoration: underline; }
 
-.page-banner-illustrated { padding-block: clamp(2rem, 4.6vw, 4.2rem); }
-.page-banner .page-banner-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: clamp(1.4rem, 5vw, 4.6rem);
-  margin-inline: auto;
-}
-.page-banner-grid h1 { font-size: clamp(2.6rem, 5.5vw, 4.6rem); }
-.page-banner-grid h1 + p { max-width: 32rem; }
-.section-illustration { position: relative; min-width: 0; }
-.section-illustration img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-.section-illustration figcaption { position: absolute; margin: 0; inset: auto .6rem .6rem auto; border-radius: .2rem; padding: .2rem .48rem; color: #fff6e1; background: #14261de0; }
-.section-illustration figcaption a { text-decoration: underline; text-underline-offset: .22em; }
-.section-illustration figcaption a:focus-visible { outline-color: var(--gold); }
+/* Pages with an image get a full-width banner in the style of the home hero:
+   the image fills the banner and a forest-green fade keeps the title readable. */
+.page-banner-illustrated { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: center; min-height: clamp(21rem, 31vw, 28rem); padding-block: clamp(3rem, 6vw, 4.6rem); background: var(--forest-dark); color: var(--ivory); border-bottom: 0; }
+.page-banner-media, .page-banner-illustrated::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.page-banner-media { object-fit: cover; }
+.page-banner-illustrated::after { content: ""; pointer-events: none; background: linear-gradient(90deg, #122519f0 0%, #122519c4 36%, #12251926 78%), linear-gradient(0deg, #12251999, transparent 32%); }
+.page-banner-illustrated .page-banner-copy { max-width: 38rem; }
+.page-banner-illustrated .breadcrumb { color: #ffe3a7; }
+.page-banner-illustrated h1 { font-size: clamp(2.6rem, 5.5vw, 4.6rem); }
+html[lang="te"] .page-banner-illustrated h1 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); line-height: 1.22; }
+.page-banner-illustrated h1 + p { max-width: 33rem; color: #f3ead7; }
 .gallery-illustrations { margin-top: 2.4rem; }
 .gallery-illustrations h2 { margin-bottom: 1rem; font-size: clamp(1.6rem, 3vw, 2.5rem); }
 .gallery-illustrations img { display: block; }
 .gallery-illustrations strong { color: var(--forest); }
 @media (max-width: 46rem) {
-  .page-banner .page-banner-grid { grid-template-columns: 1fr; }
+  /* On phones the text covers most of the image, so darken it from the bottom up. */
+  .page-banner-illustrated { min-height: 22rem; align-items: end; padding-bottom: 3.4rem; }
+  .page-banner-illustrated::after { background: linear-gradient(0deg, #122519f2 0%, #122519c2 48%, #12251940 100%); }
 }
 
 .leadership-jump { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; border-bottom: 1px solid var(--rule); padding-bottom: 1.2rem; }
@@ -276,7 +274,6 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
 
 .record-image.record-portrait { aspect-ratio: 1 / 1; object-fit: contain; background: var(--sand); }
 .profile-portrait { max-width: 23rem; }
-.section-illustration .reunion-cover { aspect-ratio: auto; }
 .youtube-frame { aspect-ratio: 16 / 9; position: relative; isolation: isolate; background: var(--forest-dark); }
 .youtube-frame :is(img, iframe) { display: block; width: 100%; height: 100%; }
 .youtube-frame img { object-fit: cover; }
