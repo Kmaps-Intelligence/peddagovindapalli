@@ -1,0 +1,21 @@
+---
+// Cards for one section. Cards with a photo or video and text-only cards go in separate rows,
+// so photo cards line up with each other and short text cards never sit beside tall photo cards.
+// Each row uses the full width (see .record-grid-fill in global.css).
+import RecordCard from './RecordCard.astro';
+import { hasPicture, type RecordEntry } from '../lib/records';
+import type { Language } from '../data/site';
+
+interface Props { entries: RecordEntry[]; language: Language }
+const { entries, language } = Astro.props;
+const pictured = entries.filter(hasPicture);
+const textOnly = entries.filter(entry => !hasPicture(entry));
+// Up to four photo cards share one row; more wrap in rows of three, so no card is left alone.
+const columns = pictured.length <= 4 ? pictured.length : 3;
+---
+{pictured.length > 0 && (
+  <div class="record-grid record-grid-fill record-grid-pictured" style={`--columns: ${columns}`}>{pictured.map(entry => <RecordCard {entry} {language} />)}</div>
+)}
+{textOnly.length > 0 && (
+  <div class="record-grid record-grid-fill record-grid-text">{textOnly.map(entry => <RecordCard {entry} {language} />)}</div>
+)}

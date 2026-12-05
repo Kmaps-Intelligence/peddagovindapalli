@@ -3,9 +3,8 @@ import { Image, getImage } from 'astro:assets';
 import { pages, ui, type Language, type Page } from '../data/site';
 import { formatDate, isArchived, recordsFor, villageToday, type RecordEntry } from '../lib/records';
 import { pagePath } from '../lib/urls';
-import RecordCard from './RecordCard.astro';
+import RecordGrid from './RecordGrid.astro';
 import Icon from './Icon.astro';
-import IllustrationGallery from './IllustrationGallery.astro';
 import VillageMap from './VillageMap.astro';
 
 const { language, page } = Astro.props as { language: Language; page: Page };
@@ -55,7 +54,6 @@ const gallery = page === 'gallery' ? await Promise.all(active.map(async entry =>
           })}
         </div>
       ) : <p class="empty-state"><Icon name="gallery" />{ui.noPhotos[language]}</p>}
-      {gallery.length === 0 && <IllustrationGallery {language} />}
       <dialog class="lightbox" aria-label={en ? 'Image viewer' : 'చిత్ర వీక్షణ'}>
         <div class="lightbox-actions">
           <button type="button" data-step="-1">{en ? 'Previous' : 'మునుపటి చిత్రం'}</button>
@@ -78,7 +76,7 @@ const gallery = page === 'gallery' ? await Promise.all(active.map(async entry =>
       return (
         <section class="entry-section" data-category={section.key} id={section.key}>
           <h2>{section.name[language]}</h2>
-          <div class="record-grid">{records.map(entry => <RecordCard {entry} {language} />)}</div>
+          <RecordGrid entries={records} {language} />
         </section>
       );
     })
@@ -86,7 +84,7 @@ const gallery = page === 'gallery' ? await Promise.all(active.map(async entry =>
   {archived.length > 0 && (
     <section class="entry-section">
       <h2>{page === 'announcements' ? ui.archived[language] : en ? 'Archive' : 'పాత వివరాలు'}</h2>
-      <div class="record-grid">{archived.map(entry => <RecordCard {entry} {language} />)}</div>
+      <RecordGrid entries={archived} {language} />
     </section>
   )}
   {active.length > 0 && ['about', 'people', 'culture', 'places', 'gallery', 'directory'].includes(page) && (

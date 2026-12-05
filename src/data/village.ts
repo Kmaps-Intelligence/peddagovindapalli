@@ -12,8 +12,15 @@ export const village = {
     { label: { en: 'Mandal', te: 'మండలం' }, value: { en: 'Kota', te: 'కోట' } },
     { label: { en: 'District', te: 'జిల్లా' }, value: { en: 'SPSR Nellore', te: 'శ్రీ పొట్టి శ్రీరాములు నెల్లూరు' } },
     { label: { en: 'PIN code', te: 'పిన్ కోడ్' }, value: { en: '524411', te: '524411' } },
-    { label: { en: 'Population', te: 'జనాభా' }, value: { en: 'About 2,000', te: 'సుమారు 2,000' } },
-    { label: { en: 'Nearest town', te: 'దగ్గరి పట్టణం' }, value: { en: 'Kota, 10 km', te: 'కోట, 10 కి.మీ.' } },
+    { label: { en: 'Assembly constituency', te: 'శాసనసభ నియోజకవర్గం' }, value: { en: 'Gudur', te: 'గూడూరు' } },
+    { label: { en: 'Parliament constituency', te: 'లోక్‌సభ నియోజకవర్గం' }, value: { en: 'Tirupati', te: 'తిరుపతి' } },
     { label: { en: 'Railway station', te: 'రైల్వే స్టేషన్' }, value: { en: 'Gudur, 40 km', te: 'గూడూరు, 40 కి.మీ.' } }
-  ] satisfies { label: Localized; value: Localized }[]
+  ] satisfies { label: Localized; value: Localized }[],
+  // The village in numbers, shown beside the story on the home page.
+  numbers: [
+    { value: '2,000', label: { en: 'people, approximately', te: 'సుమారు జనాభా' } },
+    { value: '600', label: { en: 'households', te: 'కుటుంబాలు' } },
+    { value: '10 km', label: { en: 'to Kota, the nearest town', te: 'దగ్గరి పట్టణం కోటకు' } },
+    { value: '60 km', label: { en: 'to Nellore', te: 'నెల్లూరుకు' } }
+  ] satisfies { value: string; label: Localized }[]
 };

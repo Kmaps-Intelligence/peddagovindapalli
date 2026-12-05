@@ -1,14 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import heroPhoto from '../assets/homepage-temple-photo.webp';
-import villageLane from '../assets/village-lane-illustration.webp';
 import Icon from './Icon.astro';
 import RecordCard from './RecordCard.astro';
+import RecordGrid from './RecordGrid.astro';
 import VillageLocation from './VillageLocation.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { home, homepagePhoto } from '../data/home';
-import { pages, tagline, ui, villageName, type Language } from '../data/site';
-import { isArchived, recordsFor, shownPages } from '../lib/records';
+import { village } from '../data/village';
+import { pages, tagline, villageName, type Language } from '../data/site';
+import { hasPicture, isArchived, recordsFor, shownPages } from '../lib/records';
 import { pagePath } from '../lib/urls';
 
 const { language, root = false } = Astro.props as { language: Language; root?: boolean };
@@ -19,7 +20,9 @@ const records = (await recordsFor(language)).filter(({ data }) => shown.has(data
 const tiles = home.entries.filter(({ page }) => shown.has(page)).slice(0, 4);
 const features = (['places', 'culture', 'people', 'gallery'] as const).map(page => ({
   page,
-  entries: records.filter(entry => entry.data.page === page && !isArchived(entry)).slice(0, 3)
+  // Entries with a photo or video come first, so the three cards line up.
+  entries: records.filter(entry => entry.data.page === page && !isArchived(entry))
+    .sort((a, b) => Number(hasPicture(b)) - Number(hasPicture(a))).slice(0, 3)
 })).filter(({ entries }) => entries.length);
 const notices = records.filter(entry => entry.data.page === 'announcements' && !isArchived(entry)).slice(0, 3);
 const titles = {
@@ -49,16 +52,17 @@ const titles = {
   </section>
 
   <section class="shell home-story" aria-labelledby="story-title">
-    <figure class="illustration">
-      <Image src={villageLane} alt={en ? 'Painted countryside path beside tiled homes and fields' : 'పెంకుటిళ్లు, పొలాల పక్కన గ్రామీణ దారి చిత్రణ'} widths={[480, 768, 1120]} sizes="(max-width: 740px) 92vw, 49vw" />
-      <figcaption>{ui.illustration[language]}</figcaption>
-    </figure>
     <div class="story-copy">
       <p class="eyebrow">{home.story[language]}</p>
       <h2 id="story-title">{home.storyTitle[language]}</h2>
       <p>{home.storyBody[language]}</p>
       <a class="text-link" href={pagePath(language, 'about')}>{home.storyLink[language]}</a>
     </div>
+    <dl class="village-numbers">
+      {village.numbers.map(({ value, label }) => (
+        <div><dt>{label[language]}</dt><dd>{value}</dd></div>
+      ))}
+    </dl>
   </section>
 
   <section class="explore-band" id="explore" aria-labelledby="explore-title">
@@ -82,7 +86,7 @@ const titles = {
         <h2 id={`home-${page}`}>{titles[page][language]}</h2>
         <a class="text-link" href={pagePath(language, page)}>{pages[page].label[language]}</a>
       </div>
-      <div class="record-grid">{entries.map(entry => <RecordCard {entry} {language} />)}</div>
+      <RecordGrid {entries} {language} />
     </section>
   ))}
 

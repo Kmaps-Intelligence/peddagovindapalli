@@ -18,15 +18,15 @@ export const home = {
   story: { en: 'A village with a story', te: 'ఒక ఊరు, ఒక కథ' },
   storyTitle: { en: 'A little place, a big heart.', te: 'చిన్న ఊరు, పెద్ద మనసు.' },
   storyBody: {
-    en: 'Home is the way a familiar road feels, the stories we hear from our elders, and the people who remember us when we return. This is a place to keep those connections alive, wherever life takes us.',
-    te: 'పరిచయమైన దారి, పెద్దల నోట విన్న కథలు, తిరిగి రాగానే మనల్ని గుర్తుపట్టే మనుషులు – ఇవన్నీ మన ఊరిని గుర్తు చేస్తాయి. మనం ఎక్కడ ఉన్నా ఆ అనుబంధాలను నిలుపుకునే వేదిక ఇది.'
+    en: 'Pedda Govinda Palli sits where the Swarnamukhi river meets the Bay of Bengal. Paddy fields lie to the north and aquaculture ponds to the south, and people of every faith celebrate Moharram, Gandham and the temple festivals together. This site keeps those stories, wherever life takes us.',
+    te: 'స్వర్ణముఖి నది బంగాళాఖాతంలో కలిసే చోట పెద్ద గోవిందపల్లి ఉంది. ఉత్తరాన వరి పొలాలు, దక్షిణాన ఆక్వా చెరువులు ఉంటాయి. మొహర్రం, గంధం, ఆలయ పండుగలను అన్ని మతాల వారు కలిసి జరుపుకుంటారు. మనం ఎక్కడ ఉన్నా ఆ కథలను పదిలపరిచే వేదిక ఇది.'
   },
   storyLink: { en: 'Discover our story', te: 'మన కథను తెలుసుకోండి' },
   entries: [
     { page: 'places', name: { en: 'Our places', te: 'మన ప్రదేశాలు' }, icon: 'heritage',
       text: { en: 'Temples, the school, beaches and the river mouth', te: 'ఆలయాలు, పాఠశాల, బీచ్‌లు, నదీ సంగమం' } },
     { page: 'culture', name: { en: 'Our traditions', te: 'మన సంప్రదాయాలు' }, icon: 'culture',
-      text: { en: 'Moharram, Gandham and temple festivals', te: 'మొహర్రం, గంధం, ఆలయ పండుగలు' } },
+      text: { en: 'Moharram, Gandham, Vinayaka Chavithi and temple festivals', te: 'మొహర్రం, గంధం, వినాయక చవితి, ఆలయ పండుగలు' } },
     { page: 'people', name: { en: 'Our people', te: 'మన ప్రజలు' }, icon: 'people',
       text: { en: 'Achievers, elders and their memories', te: 'ప్రతిభావంతులు, పెద్దలు, వారి జ్ఞాపకాలు' } },
     { page: 'gallery', name: { en: 'Our memories', te: 'మన జ్ఞాపకాలు' }, icon: 'gallery',

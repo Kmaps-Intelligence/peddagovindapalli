@@ -1,14 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import { pages, ui, type Language, type Page } from '../data/site';
-import { illustrations, sectionIllustrations } from '../data/illustrations';
 import { formatDate, isArchived, recordsFor } from '../lib/records';
 import { pagePath } from '../lib/urls';
 
 interface Props { language: Language; page: Page }
 const { language, page } = Astro.props;
 const config = pages[page];
-const illustrationKey = sectionIllustrations[page];
 const galleryCovers: Partial<Record<Page, string>> = {
   places: 'weathered-stone-entrance',
   culture: 'shrine-with-flower-garlands',
@@ -20,9 +18,8 @@ const cover = coverSlug ? (await recordsFor(language, 'gallery')).find(entry =>
   entry.data.slug === coverSlug && !isArchived(entry)
 )?.data : undefined;
 const photo = cover?.photo;
-const art = photo
-  ? { image: photo.image, alt: photo.alt }
-  : illustrationKey && { image: illustrations[illustrationKey].image, alt: illustrations[illustrationKey].alt[language] };
+// Only real village photos are used; pages without one get a plain banner.
+const art = photo && { image: photo.image, alt: photo.alt };
 // Where each banner image is anchored when cropped to the wide banner (CSS object-position).
 const focus: Partial<Record<Page, string>> = {
   people: 'center 30%'
@@ -40,9 +37,9 @@ const focus: Partial<Record<Page, string>> = {
       <p>{config.description[language]}</p>
     </div>
   </div>
-  {art && (photo && cover ? (
+  {photo && cover && (
     <a class="hero-credit" href={pagePath(language, 'gallery', cover.slug)}>
       {photo.takenOn ? <time datetime={photo.takenOn}>{formatDate(photo.takenOn, language)}</time> : photo.credit}
     </a>
-  ) : <span class="hero-credit">{ui.illustration[language]}</span>)}
+  )}
 </section>

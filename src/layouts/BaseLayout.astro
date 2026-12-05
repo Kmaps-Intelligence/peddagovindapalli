@@ -6,6 +6,7 @@ import '@fontsource/noto-sans-telugu/700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { homepagePhoto } from '../data/home';
 import { ui, villageName, type Language, type Page } from '../data/site';
 import { pagePath, sitePath } from '../lib/urls';
 
@@ -26,10 +27,7 @@ const other = language === 'en' ? 'te' : 'en';
 const alternatePath = Astro.props.alternatePath ?? pagePath(other, page);
 const canonical = new URL(path, Astro.site);
 const alternate = new URL(alternatePath, Astro.site);
-const socialImage = Astro.props.socialImage ?? {
-  file: 'social-preview.jpg',
-  alt: language === 'en' ? 'Illustration of a rural landscape' : 'గ్రామీణ ప్రకృతి దృశ్య చిత్రణ'
-};
+const socialImage = Astro.props.socialImage ?? { file: 'homepage-social.jpg', alt: homepagePhoto.alt[language] };
 const fullTitle = title === villageName[language] ? title : `${title} | ${villageName[language]}`;
 ---
 <!doctype html>

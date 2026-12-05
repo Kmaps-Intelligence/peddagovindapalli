@@ -62,6 +62,11 @@ export async function builtPages() {
   return pageKeys.filter(page => shown.has(page) || (page === 'announcements' && !hiddenPages.includes(page)));
 }
 
+/** True when the entry shows a photo or video cover on its card. */
+export function hasPicture({ data }: RecordEntry) {
+  return Boolean(data.photo?.image ?? data.video?.thumbnail);
+}
+
 export function formatDate(date: string, language: Language) {
   return new Intl.DateTimeFormat(language === 'te' ? 'te-IN' : 'en-IN', {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'

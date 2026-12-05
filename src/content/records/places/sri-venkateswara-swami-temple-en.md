@@ -16,7 +16,7 @@ coordinates:
 location: "Pedda Govinda Palli"
 ---
 
-Built around 2017, the temple is spacious and well maintained. People of all faiths visit to offer prayers.
+Built around 2017, the temple is spacious and well maintained. People of all faiths visit to offer prayers. The [Vinayaka Temple](/en/places/vinayaka-temple/), also built in 2017, stands right next to it.
 
 ## Festivals
 

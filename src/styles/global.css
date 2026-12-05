@@ -90,12 +90,13 @@ html[lang="te"] .hero h1 { max-width: 11ch; font-size: clamp(2.9rem, 6vw, 5.5rem
 
 .hero-credit:hover { text-decoration: underline; }
 
-.home-story { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3.5rem, 7.5vw, 7.4rem); }
-.illustration { position: relative; background: var(--sand); }
-.illustration img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.home-story { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3.2rem, 6.5vw, 6rem); }
+.village-numbers { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.village-numbers > div { display: flex; flex-direction: column-reverse; justify-content: start; gap: .3rem; padding: clamp(1rem, 2.4vw, 1.6rem); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.village-numbers dd { font: 600 clamp(2rem, 4vw, 3rem)/1 var(--heading); color: var(--forest-dark); }
+.village-numbers dt { font-size: .9rem; color: var(--muted); }
 figcaption { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
-.illustration figcaption { margin: 0; padding: .36rem .62rem; }
-.story-copy h2 { margin: .55rem 0 1rem; max-width: 12ch; }
+.story-copy h2 { margin: .55rem 0 1rem; max-width: 14ch; }
 .story-copy p:not(.eyebrow), .home-memory p { max-width: 35rem; color: var(--muted); }
 .text-link { display: inline-block; color: var(--clay); font-weight: 750; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .26em; }
 .text-link:hover { text-decoration-thickness: 2px; }
@@ -215,7 +216,6 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
   .hero h1 { font-size: clamp(2.9rem, 13vw, 5.6rem); }
   .hero .button { padding-inline: .83rem; }
   .home-story { grid-template-columns: 1fr; gap: 1.65rem; }
-  .home-story figure { order: 1; }
   .explore-grid { grid-template-columns: 1fr 1fr; margin-top: 1.4rem; }
   .explore-entry { padding-block: .9rem; }
   .explore-entry:nth-child(3) { border-inline-start: 0; }
@@ -249,10 +249,6 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
 .page-banner-illustrated h1 { font-size: clamp(2.6rem, 5.5vw, 4.6rem); }
 html[lang="te"] .page-banner-illustrated h1 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); line-height: 1.22; }
 .page-banner-illustrated h1 + p { max-width: 33rem; color: #f3ead7; }
-.gallery-illustrations { margin-top: 2.4rem; }
-.gallery-illustrations h2 { margin-bottom: 1rem; font-size: clamp(1.6rem, 3vw, 2.5rem); }
-.gallery-illustrations img { display: block; }
-.gallery-illustrations strong { color: var(--forest); }
 @media (max-width: 46rem) {
   /* On phones the text covers most of the image, so darken it from the bottom up. */
   .page-banner-illustrated { min-height: 22rem; align-items: end; padding-bottom: 3.4rem; }
@@ -296,15 +292,31 @@ main { flex: 1 0 auto; }
 .home-records:first-of-type { padding-top: clamp(3rem, 6vw, 4.6rem); }
 .explore-entry p { max-width: 15rem; font-size: .9rem; color: var(--muted); line-height: 1.45; }
 
-/* A section with a single card shows it wide, image beside text, instead of one card and empty space. */
-:is(.entry-section, .home-records) > .record-grid:has(> .record-card:only-child) { grid-template-columns: 1fr; }
-:is(.entry-section, .home-records) > .record-grid > .record-card:only-child:has(img) > a { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-:is(.entry-section, .home-records) > .record-grid > .record-card:only-child:has(img) .record-image { height: 100%; }
-:is(.entry-section, .home-records) > .record-grid > .record-card:only-child:has(img) .record-copy { align-content: center; padding: clamp(1.1rem, 3vw, 2.2rem); }
-:is(.entry-section, .home-records) > .record-grid > .record-card:only-child:not(:has(img)) { max-width: calc((100% - 2.5rem) / 3); }
+/* Listing rows (RecordGrid): cards stretch to fill the row, so one or two cards never leave empty space.
+   Photo cards and text-only cards are in separate rows so each row lines up. */
+.record-grid-pictured { grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr)); }
+/* Text cards wrap and the last row stretches, so there are no gaps at the end. */
+.record-grid-text { display: flex; flex-wrap: wrap; }
+.record-grid-text > .record-card { flex: 1 1 18rem; }
+.record-grid-fill + .record-grid-fill { margin-top: 1.25rem; }
+@media (max-width: 60rem) {
+  .record-grid-pictured { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+}
+.record-grid-text .record-card { border-top: 3px solid var(--leaf); }
+.record-grid-text .record-copy { padding: 1.15rem 1.25rem 1.3rem; }
+/* A single photo card: image beside the text. */
+.record-grid-fill > .record-card:only-child:has(img) > a { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.record-grid-fill > .record-card:only-child:has(img) .record-image { height: 100%; }
+.record-grid-fill > .record-card:only-child:has(img) .record-copy { align-content: center; padding: clamp(1.1rem, 3vw, 2.2rem); }
+/* A single text card: title beside the summary. */
+@media (min-width: 46.01rem) {
+  .record-grid-text > .record-card:only-child .record-copy { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: 2.5rem; align-items: center; padding: 1.4rem 1.8rem; }
+  .record-grid-text > .record-card:only-child .record-copy > * { grid-column: 1; }
+  .record-grid-text > .record-card:only-child .record-copy > p:last-child { grid-column: 2; grid-row: 1 / span 2; }
+}
 @media (max-width: 46rem) {
-  :is(.entry-section, .home-records) > .record-grid > .record-card:only-child:has(img) > a { grid-template-columns: 1fr; }
-  :is(.entry-section, .home-records) > .record-grid > .record-card:only-child:not(:has(img)) { max-width: none; }
+  .record-grid-fill > .record-card:only-child:has(img) > a { grid-template-columns: 1fr; }
+  .village-numbers dd { font-size: 2rem; }
 }
 
 /* Village location: facts beside a click-to-load map. */

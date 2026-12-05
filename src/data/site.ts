@@ -153,7 +153,6 @@ export const ui = {
   more: { en: 'Village information', te: 'గ్రామ సమాచారం' },
   english: { en: 'English', te: 'English' },
   telugu: { en: 'తెలుగు', te: 'తెలుగు' },
-  illustration: { en: 'Illustration · AI-generated', te: 'చిత్రణ · కృత్రిమ మేధతో రూపొందించబడింది' },
   all: { en: 'All', te: 'అన్నీ' },
   pending: { en: 'Verified entries will appear here as they are approved.', te: 'ధృవీకరించి ఆమోదించిన వివరాలు ఇక్కడ కనిపిస్తాయి.' },
   emptyPage: { en: 'We are still collecting information for this page. Know something that belongs here?', te: 'ఈ పేజీ కోసం వివరాలు సేకరిస్తున్నాం. ఇక్కడ ఉండాల్సిన సమాచారం మీకు తెలుసా?' },
