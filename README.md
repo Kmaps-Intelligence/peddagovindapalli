@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:4321/peddagovindapalli/](http://localhost:4321/peddagovindapalli/). English is the default. The language switch links to the equivalent page, or to its section when a translation is pending.
+Open [http://localhost:4321/](http://localhost:4321/). English is the default. The language switch links to the equivalent page, or to its section when a translation is pending.
 
 ```sh
 npm run check
@@ -23,7 +23,7 @@ npm run preview
 
 The static output is in `dist/`. The [Pages workflow](.github/workflows/pages.yml) checks pull requests and builds and deploys `main`. It also rebuilds daily shortly after midnight in India to refresh scheduled publication and notice expiry. The schedule depends on GitHub Actions delivery.
 
-Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** when ready to publish. This repository is configured for `https://kmaps-intelligence.github.io/peddagovindapalli/`. For a custom domain, set the repository variables `SITE_URL` to the full origin and `BASE_PATH` to `/`, then configure the domain in GitHub Pages. See [Astro’s deployment guide](https://docs.astro.build/en/guides/deploy/github/).
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** when ready to publish. The site is served at `https://peddagovindapalli.com/`, set under **Settings → Pages → Custom domain**. The old `kmaps-intelligence.github.io/peddagovindapalli/` address redirects there. `astro.config.mjs` defaults to this domain. Only set the repository variables `SITE_URL` and `BASE_PATH` to build for a different address. See [Astro’s deployment guide](https://docs.astro.build/en/guides/deploy/github/).
 
 ## Before public launch
 
