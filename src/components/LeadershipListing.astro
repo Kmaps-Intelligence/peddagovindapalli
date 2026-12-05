@@ -11,7 +11,7 @@ const groups = [
   {
     id: 'elected-representatives',
     title: en ? 'Elected representatives' : 'ఎన్నికైన ప్రతినిధులు',
-    sections: ['sarpanch', 'ward'],
+    sections: ['sarpanch', 'upa-sarpanch', 'ward'],
     empty: en ? 'Verified details for the Sarpanch, Upa-Sarpanch and ward members will appear here.' : 'సర్పంచ్, ఉప సర్పంచ్, వార్డు సభ్యుల ధృవీకరించిన వివరాలు ఇక్కడ కనిపిస్తాయి.'
   },
   {
@@ -27,6 +27,8 @@ const groups = [
     empty: en ? 'Confirmed names and terms of former village leaders will appear here.' : 'మాజీ గ్రామ నాయకుల ధృవీకరించిన పేర్లు, పదవీకాలాలు ఇక్కడ కనిపిస్తాయి.'
   }
 ];
+// Shown next to each other in one row, above the other roles of their group.
+const pairedRoles = ['sarpanch', 'upa-sarpanch'];
 const archivedRepresentatives = records.filter(entry =>
   groups[0].sections.includes(entry.data.section) && isArchived(entry)
 );
@@ -50,8 +52,18 @@ const archivedCivicRecords = records.filter(entry =>
         <h2>{group.title}</h2>
         {hasEntries ? (
           <>
-            {sections.filter(section => section.records.length).map(section => (
-              <div class:list={['leadership-role', section.key === 'sarpanch' && 'leadership-primary']}>
+            {sections.some(section => pairedRoles.includes(section.key) && section.records.length) && (
+              <div class="leadership-pair">
+                {sections.filter(section => pairedRoles.includes(section.key) && section.records.length).map(section => (
+                  <div class="leadership-role leadership-primary">
+                    <h3>{section.name[language]}</h3>
+                    <div class="record-grid">{section.records.map(entry => <RecordCard {entry} {language} headingLevel="h4" />)}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {sections.filter(section => !pairedRoles.includes(section.key) && section.records.length).map(section => (
+              <div class="leadership-role">
                 {section.key !== 'former' && <h3>{section.name[language]}</h3>}
                 <div class="record-grid">{section.records.map(entry => <RecordCard {entry} {language} headingLevel={section.key === 'former' ? 'h3' : 'h4'} />)}</div>
               </div>

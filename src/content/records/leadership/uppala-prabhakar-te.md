@@ -2,7 +2,7 @@
 slug: uppala-prabhakar
 language: te
 page: leadership
-section: ward
+section: upa-sarpanch
 title: ఉప్పల ప్రభాకర్
 summary: ఉప సర్పంచ్
 status: published

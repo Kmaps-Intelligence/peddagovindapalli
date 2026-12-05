@@ -2,7 +2,7 @@
 slug: uppala-prabhakar
 language: en
 page: leadership
-section: ward
+section: upa-sarpanch
 title: Uppala Prabhakar
 summary: Upa-Sarpanch
 status: published
