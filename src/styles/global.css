@@ -162,7 +162,7 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
 .lightbox button { padding: .45rem .75rem; border: 1px solid var(--rule); cursor: pointer; }
 .lightbox img { width: auto; max-height: 75vh; object-fit: contain; }
 .record-detail figure { margin-bottom: 1.8rem; }
-.record-detail figure img { height: auto; }
+.record-detail figure img { width: 100%; height: auto; max-height: 78vh; object-fit: contain; }
 .translation-note { font-size: .9rem; color: var(--muted); }
 .record-meta { border-block: 1px solid var(--rule); display: grid; gap: .5rem; padding-block: 1rem; margin-block: 1.5rem; }
 .record-meta div { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: .8rem; }

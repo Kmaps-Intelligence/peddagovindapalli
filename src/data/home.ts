@@ -1,10 +1,11 @@
 export const homepagePhoto = {
-  source: 'https://lh3.googleusercontent.com/grass-cs/AABkmLeJn4SJP-pGzbvkHTMjmH3AAHj-hTukRL_a95PfxB6QKnwTC3-OROJPqC_W3ZNRwHurO5bw6nxA2bfomIt5FfCqIAvFmyjdQlNWpFZF_VPecbNZPL3IOklWP_sQkwAD71wuH2RPtQ=w1600',
+  // Sunrise near Govinda Palli Palem, 25 March 2025, photo by Ahmad Shaik.
+  place: 'govindapalli-palem-beach',
   alt: {
-    en: 'A white temple and a statue in its courtyard at sunset',
-    te: 'సూర్యాస్తమయ సమయంలో తెల్లని ఆలయం, ప్రాంగణంలో విగ్రహం'
+    en: 'The sun rising over a calm sea, with a small boat on the water',
+    te: 'ప్రశాంత సముద్రంపై సూర్యోదయం, నీటిపై చిన్న పడవ'
   },
-  sourceLabel: { en: 'Photo source', te: 'ఫోటో మూలం' }
+  caption: { en: 'Sunrise near Govinda Palli Palem · Ahmad Shaik', te: 'గోవిందపల్లి పాలెం వద్ద సూర్యోదయం · అహ్మద్ షేక్' }
 } as const;
 
 export const home = {

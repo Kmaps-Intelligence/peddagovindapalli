@@ -14,4 +14,4 @@ source: "Village details shared by a project contributor"
 - **2000:** the village [masjid](/en/places/masjid/) is built, serving the surrounding villages.
 - **2001:** [Pedda Govinda Palli High School](/en/places/zp-high-school/) opens, the only high school for the nearby villages.
 - **Around 2017:** the [Sri Venkateswara Swami Temple](/en/places/sri-venkateswara-swami-temple/) is built, with the [Vinayaka Temple](/en/places/vinayaka-temple/) beside it.
-- **Coming up:** KRIS City (Krishnapatnam Industrial City), a national-level industrial project, is planned for this area.
+- **2024 onwards:** work begins on [KRIS City](/en/about/kris-city/) (Krishnapatnam Industrial City), a national industrial project north of the village, with Phase 1 due in 2027.

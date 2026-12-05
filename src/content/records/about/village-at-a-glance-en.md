@@ -8,6 +8,12 @@ summary: "A coastal village of about 2,000 people in Kota mandal, SPSR Nellore d
 status: "published"
 verifiedOn: "2026-12-05"
 source: "Village details shared by a project contributor"
+photo:
+  image: "../../../assets/album/2025-12-27-fields-north-of-the-village.webp"
+  alt: "Wide green fields with palm and other trees on the horizon, north of the village."
+  credit: "Ahmad Shaik"
+  takenOn: "2025-12-27"
+  approved: true
 ---
 
 | | |

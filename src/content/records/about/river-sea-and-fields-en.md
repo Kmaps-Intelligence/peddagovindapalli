@@ -8,6 +8,12 @@ summary: "The Swarnamukhi river joins the Bay of Bengal here, with fresh-water p
 status: "published"
 verifiedOn: "2026-12-05"
 source: "Village details shared by a project contributor"
+photo:
+  image: "../../../assets/album/2025-08-30-water-east-of-the-village.webp"
+  alt: "Calm open water and a low, sandy shore east of the village under a cloudy sky."
+  credit: "Ahmad Shaik"
+  takenOn: "2025-08-30"
+  approved: true
 ---
 
 Pedda Govinda Palli sits where the **Swarnamukhi river** flows into the sea, and the **Buckingham Canal** also passes through the village.
