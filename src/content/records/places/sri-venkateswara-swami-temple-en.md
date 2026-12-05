@@ -14,6 +14,11 @@ coordinates:
   latitude: 14.0833644
   longitude: 80.1068786
 location: "Pedda Govinda Palli"
+photo:
+  image: "../../../assets/community/sri-venkateswara-swami-temple.webp"
+  alt: "The white Sri Venkateswara Swami Temple with a statue in its courtyard at sunset."
+  credit: "Google Maps contributor"
+  approved: true
 ---
 
 Built around 2017, the temple is spacious and well maintained. People of all faiths visit to offer prayers. The [Vinayaka Temple](/en/places/vinayaka-temple/), also built in 2017, stands right next to it.
