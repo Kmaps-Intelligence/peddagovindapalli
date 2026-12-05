@@ -19,6 +19,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      # Write access lets this job commit compressed photos back to main.
+      contents: write
     env:
       SITE_URL: ${{ vars.SITE_URL }}
       BASE_PATH: ${{ vars.BASE_PATH }}
@@ -30,6 +33,19 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Shrink oversized uploads (e.g. phone photos from Pages CMS) and strip their location metadata.
+      - run: npm run compress-images
+      - name: Commit compressed images
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -z "$(git status --porcelain -- src/assets)" ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898183+github-actions[bot]@users.noreply.github.com'
+          git add src/assets
+          git commit -m 'Compress uploaded images'
+          # A push made with GITHUB_TOKEN does not start another workflow run, and this run
+          # builds the compressed files, so the site is already up to date.
+          git pull --rebase origin main && git push origin HEAD:main || echo '::warning::Could not push compressed images; the next run will retry.'
       - run: npm run check
       - run: npm run build
       - uses: actions/upload-pages-artifact@v4

@@ -8,7 +8,7 @@ Editors with write access to this repository can add and change content without 
 2. Pick a section in the sidebar, such as Gallery photos, Places or Leadership, and add or edit an entry.
 3. Create one entry for English and one for Telugu, with the **same slug**.
 4. Leave **Status** on *Draft* until the source and permissions are checked. Then set it to *Published* and fill in **Verified on** and **Source**.
-5. Resize photos to about 1600px wide before uploading. [Squoosh](https://squoosh.app) works in the browser, and WebP at about 80% quality is ideal.
+5. Upload photos as JPG, PNG or WebP. After you save, the deploy workflow shrinks any photo larger than 1920px or 1 MB, removes camera metadata such as GPS location, and commits the smaller file. The original upload stays in git history, so for large batches it still helps to shrink photos first, for example with [Squoosh](https://squoosh.app).
 
 Each save is a commit to `main`, and the site rebuilds in about two minutes. If the **Actions** tab shows a red ✗, a required field is missing. Open the failed run to see which entry and field. The form fields are configured in [`.pages.yml`](.pages.yml).
 

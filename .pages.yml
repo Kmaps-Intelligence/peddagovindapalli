@@ -114,7 +114,7 @@ content:
           - name: image
             type: image
             required: true
-            description: Resize to about 1600px wide (e.g. squoosh.app) before uploading.
+            description: JPG, PNG or WebP. Large phone photos are shrunk automatically after saving.
             options: { media: album }
           - &alt
             name: alt
@@ -195,7 +195,7 @@ content:
         fields:
           - name: image
             type: image
-            description: Resize to about 1600px wide (e.g. squoosh.app) before uploading.
+            description: JPG, PNG or WebP. Large phone photos are shrunk automatically after saving.
             options: { media: community }
           - *alt
           - *credit
