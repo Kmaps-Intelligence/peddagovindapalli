@@ -302,17 +302,23 @@ main { flex: 1 0 auto; }
 @media (max-width: 60rem) {
   .record-grid-pictured { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 }
-.record-grid-text .record-card { border-top: 3px solid var(--leaf); }
-.record-grid-text .record-copy { padding: 1.15rem 1.25rem 1.3rem; }
+/* Text-only cards: a warm panel with a gold edge, so they read as stories rather than empty photo cards. */
+.record-grid-text .record-card { background: var(--sand); border: 0; border-left: 4px solid var(--gold); transition: background .15s; }
+.record-grid-text .record-card:hover { background: #ece1ca; }
+.record-grid-text .record-copy { padding: 1.3rem 1.5rem 1.4rem; height: 100%; align-content: start; }
+.record-grid-text .record-summary { color: var(--ink); }
+.record-more { font-weight: 700; font-size: .9rem; color: var(--clay); margin-top: .2rem; }
+.record-card > a:hover .record-more { text-decoration: underline; text-underline-offset: .22em; }
 /* A single photo card: image beside the text. */
 .record-grid-fill > .record-card:only-child:has(img) > a { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .record-grid-fill > .record-card:only-child:has(img) .record-image { height: 100%; }
 .record-grid-fill > .record-card:only-child:has(img) .record-copy { align-content: center; padding: clamp(1.1rem, 3vw, 2.2rem); }
 /* A single text card: title beside the summary. */
 @media (min-width: 46.01rem) {
-  .record-grid-text > .record-card:only-child .record-copy { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: 2.5rem; align-items: center; padding: 1.4rem 1.8rem; }
+  .record-grid-text > .record-card:only-child .record-copy { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; column-gap: 2.5rem; align-items: center; padding: 1.6rem 2rem; }
   .record-grid-text > .record-card:only-child .record-copy > * { grid-column: 1; }
-  .record-grid-text > .record-card:only-child .record-copy > p:last-child { grid-column: 2; grid-row: 1 / span 2; }
+  .record-grid-text > .record-card:only-child .record-summary { grid-column: 2; grid-row: 1 / span 2; font-size: 1.05rem; }
+  .record-grid-text > .record-card:only-child .record-more { grid-column: 3; grid-row: 1 / span 2; margin: 0; white-space: nowrap; }
 }
 @media (max-width: 46rem) {
   .record-grid-fill > .record-card:only-child:has(img) > a { grid-template-columns: 1fr; }

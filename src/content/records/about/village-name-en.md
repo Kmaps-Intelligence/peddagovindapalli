@@ -8,6 +8,12 @@ summary: "Villagers link the name Govinda Palli to Lord Venkateswara, also known
 status: "published"
 verifiedOn: "2026-12-05"
 source: "Village details shared by a project contributor"
+photo:
+  image: "../../../assets/album/2025-12-27-fields-north-of-the-village.webp"
+  alt: "Wide green fields with palm and other trees on the horizon, north of the village."
+  credit: "Ahmad Shaik"
+  takenOn: "2025-12-27"
+  approved: true
 ---
 
 Govinda is one of the names of Lord Venkateswara, and villagers connect the name of Pedda Govinda Palli to **Venkateswara Swami**. How and when the village got its name has not been recorded. Today the village is home to one of the largest [Sri Venkateswara Swami temples](/en/places/sri-venkateswara-swami-temple/) in the area.

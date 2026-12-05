@@ -76,7 +76,7 @@ const gallery = page === 'gallery' ? await Promise.all(active.map(async entry =>
       return (
         <section class="entry-section" data-category={section.key} id={section.key}>
           <h2>{section.name[language]}</h2>
-          <RecordGrid entries={records} {language} />
+          <RecordGrid entries={records} {language} showCategory={false} />
         </section>
       );
     })

@@ -6,16 +6,16 @@ import RecordCard from './RecordCard.astro';
 import { hasPicture, type RecordEntry } from '../lib/records';
 import type { Language } from '../data/site';
 
-interface Props { entries: RecordEntry[]; language: Language }
-const { entries, language } = Astro.props;
+interface Props { entries: RecordEntry[]; language: Language; showCategory?: boolean }
+const { entries, language, showCategory = true } = Astro.props;
 const pictured = entries.filter(hasPicture);
 const textOnly = entries.filter(entry => !hasPicture(entry));
 // Up to four photo cards share one row; more wrap in rows of three, so no card is left alone.
 const columns = pictured.length <= 4 ? pictured.length : 3;
 ---
 {pictured.length > 0 && (
-  <div class="record-grid record-grid-fill record-grid-pictured" style={`--columns: ${columns}`}>{pictured.map(entry => <RecordCard {entry} {language} />)}</div>
+  <div class="record-grid record-grid-fill record-grid-pictured" style={`--columns: ${columns}`}>{pictured.map(entry => <RecordCard {entry} {language} {showCategory} />)}</div>
 )}
 {textOnly.length > 0 && (
-  <div class="record-grid record-grid-fill record-grid-text">{textOnly.map(entry => <RecordCard {entry} {language} />)}</div>
+  <div class="record-grid record-grid-fill record-grid-text">{textOnly.map(entry => <RecordCard {entry} {language} {showCategory} />)}</div>
 )}

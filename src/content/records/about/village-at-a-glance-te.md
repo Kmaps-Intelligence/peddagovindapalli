@@ -9,10 +9,10 @@ status: "published"
 verifiedOn: "2026-12-05"
 source: "ప్రాజెక్టు సహకారి అందించిన గ్రామ వివరాలు"
 photo:
-  image: "../../../assets/album/2025-12-27-fields-north-of-the-village.webp"
-  alt: "ఊరికి ఉత్తరాన దూరంగా తాటి చెట్లు, ఇతర చెట్లతో విశాలమైన పచ్చని పొలాలు."
+  image: "../../../assets/album/2025-08-30-rainbow-over-the-village.webp"
+  alt: "బూడిద రంగు ఆకాశం కింద గ్రామ ఇళ్ల పైకప్పులు, చెట్లపై లేత ఇంద్రధనుస్సు."
   credit: "అహ్మద్ షేక్"
-  takenOn: "2025-12-27"
+  takenOn: "2025-08-30"
   approved: true
 ---
 

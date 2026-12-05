@@ -9,10 +9,10 @@ status: "published"
 verifiedOn: "2026-12-05"
 source: "Village details shared by a project contributor"
 photo:
-  image: "../../../assets/album/2025-12-27-fields-north-of-the-village.webp"
-  alt: "Wide green fields with palm and other trees on the horizon, north of the village."
+  image: "../../../assets/album/2025-08-30-rainbow-over-the-village.webp"
+  alt: "A faint rainbow over village rooftops, trees and power lines under a grey sky."
   credit: "Ahmad Shaik"
-  takenOn: "2025-12-27"
+  takenOn: "2025-08-30"
   approved: true
 ---
 
