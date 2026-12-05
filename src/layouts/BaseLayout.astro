@@ -19,8 +19,9 @@ interface Props {
   hasTranslation?: boolean;
   noIndex?: boolean;
   socialImage?: { file: string; alt: string };
+  homeCurrent?: boolean;
 }
-const { language, title, description, page, path = pagePath(language, page), hasTranslation = true, noIndex = false } = Astro.props;
+const { language, title, description, page, path = pagePath(language, page), hasTranslation = true, noIndex = false, homeCurrent } = Astro.props;
 const other = language === 'en' ? 'te' : 'en';
 const alternatePath = Astro.props.alternatePath ?? pagePath(other, page);
 const canonical = new URL(path, Astro.site);
@@ -53,7 +54,7 @@ const fullTitle = title === villageName[language] ? title : `${title} | ${villag
   </head>
   <body>
     <a href="#content" class="skip-link">{ui.skip[language]}</a>
-    <Header {language} {page} {alternatePath} />
+    <Header {language} {page} {alternatePath} {homeCurrent} />
     <main id="content" tabindex="-1"><slot /></main>
     <Footer {language} {alternatePath} />
   </body>

@@ -17,7 +17,7 @@ export const pages = {
     ]
   },
   places: {
-    label: { en: 'Heritage', te: 'వారసత్వం' },
+    label: { en: 'Places', te: 'ప్రదేశాలు' },
     title: { en: 'Places that define us', te: 'మన ఊరికి గుర్తింపునిచ్చే ప్రదేశాలు' },
     description: {
       en: 'Explore the places of worship, community spaces and landmarks that residents want to preserve in the village record.',
@@ -102,7 +102,7 @@ export const pages = {
     ]
   },
   announcements: {
-    label: { en: 'Notices', te: 'ప్రకటనలు' },
+    label: { en: 'Announcements', te: 'ప్రకటనలు' },
     title: { en: 'Village announcements', te: 'గ్రామ ప్రకటనలు' },
     description: {
       en: 'Public notices, dates for your diary and updates from the community.',
@@ -141,6 +141,9 @@ export const pages = {
 export type Page = keyof typeof pages;
 export const pageKeys = Object.keys(pages) as Page[];
 export const primaryPages = ['about', 'places', 'culture', 'people', 'gallery'] as const;
+export const villagePages = ['leadership', 'directory', 'announcements'] as const;
+// Pages kept off the site until their content is ready. Remove a page from this list to publish it.
+export const hiddenPages: readonly Page[] = ['people'];
 export const villageName = { en: 'Pedda Govinda Palli', te: 'పెద్ద గోవిందపల్లి' };
 export const tagline = { en: 'Our village, our pride', te: 'మన ఊరు – మన గర్వం' };
 export const ui = {
@@ -153,6 +156,8 @@ export const ui = {
   illustration: { en: 'Illustration · AI-generated', te: 'చిత్రణ · కృత్రిమ మేధతో రూపొందించబడింది' },
   all: { en: 'All', te: 'అన్నీ' },
   pending: { en: 'Verified entries will appear here as they are approved.', te: 'ధృవీకరించి ఆమోదించిన వివరాలు ఇక్కడ కనిపిస్తాయి.' },
+  emptyPage: { en: 'We are still collecting information for this page. Know something that belongs here?', te: 'ఈ పేజీ కోసం వివరాలు సేకరిస్తున్నాం. ఇక్కడ ఉండాల్సిన సమాచారం మీకు తెలుసా?' },
+  share: { en: 'Share it with us', te: 'మాతో పంచుకోండి' },
   close: { en: 'Close', te: 'మూసివేయండి' },
   directions: { en: 'Get directions', te: 'దారి చూడండి' },
   source: { en: 'Source', te: 'మూలం' },

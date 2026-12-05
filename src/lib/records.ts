@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import { type Language, type Page } from '../data/site';
+import { hiddenPages, pageKeys, type Language, type Page } from '../data/site';
 
 export type RecordEntry = CollectionEntry<'records'>;
 
@@ -46,6 +46,20 @@ export async function recordsFor(language: Language, page?: Page) {
   return (await publishedRecords()).filter(({ data }) =>
     data.language === language && (!page || data.page === page)
   );
+}
+
+// Pages that are linked from the navigation, footer, home page and search: everything except
+// hidden pages and content pages with nothing current to show. Search and Contribute always show.
+export async function shownPages() {
+  const records = await publishedRecords();
+  return new Set(pageKeys.filter(page => !hiddenPages.includes(page) &&
+    (page === 'search' || page === 'contribute' || records.some(entry => entry.data.page === page && !isArchived(entry)))));
+}
+
+// Pages that get built. Announcements is always built so its address keeps working between notices.
+export async function builtPages() {
+  const shown = await shownPages();
+  return pageKeys.filter(page => shown.has(page) || (page === 'announcements' && !hiddenPages.includes(page)));
 }
 
 export function formatDate(date: string, language: Language) {

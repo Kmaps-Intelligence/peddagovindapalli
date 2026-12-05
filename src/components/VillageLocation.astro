@@ -1,0 +1,24 @@
+---
+import MapEmbed from './MapEmbed.astro';
+import { villageName, type Language } from '../data/site';
+import { village } from '../data/village';
+
+const { language } = Astro.props as { language: Language };
+const en = language === 'en';
+---
+<section class="village-location" aria-labelledby="location-title">
+  <div class="shell section-space village-location-grid">
+    <div>
+      <p class="eyebrow">{en ? 'Find us' : 'మమ్మల్ని చేరుకోండి'}</p>
+      <h2 id="location-title">{en ? 'Where the river meets the sea' : 'నది సముద్రంలో కలిసే చోట'}</h2>
+      <p>{en
+        ? 'Pedda Govinda Palli lies on the coast where the Swarnamukhi river joins the Bay of Bengal, in Kothapatnam panchayat.'
+        : 'కొత్తపట్నం పంచాయతీలో, స్వర్ణముఖి నది బంగాళాఖాతంలో కలిసే తీరంలో పెద్ద గోవిందపల్లి ఉంది.'}</p>
+      <dl class="village-facts">
+        {village.facts.map(({ label, value }) => <div><dt>{label[language]}</dt><dd>{value[language]}</dd></div>)}
+      </dl>
+    </div>
+    <MapEmbed {language} query={village.mapQuery} title={en ? `Map of ${villageName.en}` : `${villageName.te} మ్యాప్`}
+      placeUrl={village.placeUrl} directionsUrl={village.directionsUrl} />
+  </div>
+</section>

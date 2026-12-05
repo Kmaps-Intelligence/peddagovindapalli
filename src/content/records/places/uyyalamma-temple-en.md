@@ -4,7 +4,7 @@ language: en
 page: places
 section: worship
 title: "Uyyalamma Temple"
-summary: "A temple dedicated to Uyyalamma in Vavilladoruvu."
+summary: "The temple of the goddess Uyyalamma in neighbouring Vavilladoruvu."
 status: published
 verifiedOn: '2026-12-04'
 source: "Google Maps listing shared by a project contributor"

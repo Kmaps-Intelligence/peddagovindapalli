@@ -286,3 +286,81 @@ html[lang="te"] .page-banner-illustrated h1 { font-size: clamp(2.1rem, 4.2vw, 3.
 .youtube-play { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: .65rem; min-height: 2.9rem; padding: .5rem 1rem; color: var(--ivory); background: var(--forest-dark); border: 1px solid var(--ivory); border-radius: 2rem; white-space: nowrap; cursor: pointer; }
 .youtube-play:hover { background: var(--forest); }
 .youtube-play:focus-visible { outline-color: var(--gold); }
+
+/* Keep the footer at the bottom of short pages such as 404. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; }
+
+/* Home page: tighter rhythm between record sections, and tiles with a short description. */
+.home-records { padding-block: clamp(2.2rem, 4.5vw, 3.6rem); }
+.home-records:first-of-type { padding-top: clamp(3rem, 6vw, 4.6rem); }
+.explore-entry p { max-width: 15rem; font-size: .9rem; color: var(--muted); line-height: 1.45; }
+
+/* A section with a single card shows it wide, image beside text, instead of one card and empty space. */
+:is(.entry-section, .home-records) > .record-grid:has(> .record-card:only-child) { grid-template-columns: 1fr; }
+:is(.entry-section, .home-records) > .record-grid > .record-card:only-child:has(img) > a { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+:is(.entry-section, .home-records) > .record-grid > .record-card:only-child:has(img) .record-image { height: 100%; }
+:is(.entry-section, .home-records) > .record-grid > .record-card:only-child:has(img) .record-copy { align-content: center; padding: clamp(1.1rem, 3vw, 2.2rem); }
+:is(.entry-section, .home-records) > .record-grid > .record-card:only-child:not(:has(img)) { max-width: calc((100% - 2.5rem) / 3); }
+@media (max-width: 46rem) {
+  :is(.entry-section, .home-records) > .record-grid > .record-card:only-child:has(img) > a { grid-template-columns: 1fr; }
+  :is(.entry-section, .home-records) > .record-grid > .record-card:only-child:not(:has(img)) { max-width: none; }
+}
+
+/* Village location: facts beside a click-to-load map. */
+.village-location { border-top: 1px solid var(--rule); }
+.village-location-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.6rem, 5vw, 4rem); align-items: center; }
+.village-location h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin-block: .4rem .8rem; }
+.village-location-grid > div > p:not(.eyebrow) { color: var(--muted); max-width: 32rem; }
+.village-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.4rem; margin-top: 1.4rem; }
+.village-facts dt { font-size: .78rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--clay); }
+html[lang="te"] .village-facts dt { letter-spacing: 0; }
+.village-facts dd { font-weight: 650; }
+.map-embed { margin: 0; }
+.map-embed-frame { aspect-ratio: 16 / 11; display: grid; place-content: center; justify-items: center; gap: .7rem; padding: 1.5rem; text-align: center; background: var(--sand) radial-gradient(circle at 30% 40%, #e6dcc4 0 12%, transparent 13%), var(--sand); border: 1px solid var(--rule); }
+.map-embed-frame p { max-width: 22rem; font-size: .85rem; color: var(--muted); }
+.map-embed-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.map-embed-frame:has(iframe) { padding: 0; display: block; }
+.map-embed figcaption { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .7rem; }
+.record-detail .map-embed { margin-block: 1.6rem; }
+@media (max-width: 46rem) {
+  .village-location-grid { grid-template-columns: 1fr; }
+}
+
+/* Detail pages: a shorter header so the photo or video is visible straight away. */
+.record-banner { padding-block: clamp(1.8rem, 4vw, 3.2rem); }
+.record-banner h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+.record-banner h1 + p { margin-top: .6rem; }
+.record-provenance { margin-top: 1.4rem; font-size: .85rem; color: var(--muted); }
+.record-provenance a { text-decoration: underline; text-underline-offset: .2em; }
+.record-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+.record-pager a { display: grid; gap: .15rem; font: 590 1.05rem/1.3 var(--heading); }
+.record-pager a span { font: 750 .8rem/1.4 var(--body); color: var(--clay); }
+.record-pager .next { text-align: end; }
+.record-pager a:hover { color: var(--clay); }
+
+/* Tables in written content, such as "Village at a glance". */
+.prose table { width: 100%; border-collapse: collapse; }
+.prose thead { display: none; }
+.prose td { padding: .55rem .2rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.prose td:first-child { width: 42%; font-weight: 700; padding-inline-end: 1rem; }
+
+/* Phones: logo, search, language and menu share a single header row. */
+@media (max-width: 46rem) {
+  .header-inner { flex-wrap: wrap; min-height: 3.9rem; }
+  .header-actions { order: 1; margin-left: auto; }
+  .menu-toggle { order: 2; margin-left: 0; }
+  .language-link { padding-inline: .6rem; }
+  .search-link { min-width: 2.4rem; }
+  .brand small { display: none; }
+  /* Let a long name shrink or wrap instead of pushing the menu button onto a second row. */
+  .brand { flex: 0 1 auto; min-width: 0; }
+}
+@media (max-width: 46rem) {
+  .header-inner { flex-wrap: nowrap; }
+  .header-inner:has(.mobile-open) { flex-wrap: wrap; }
+}
+@media (max-width: 23rem) {
+  .brand strong { font-size: .88rem; }
+  .header-actions .language-link { padding-inline: .45rem; }
+}

@@ -4,7 +4,7 @@ language: te
 page: places
 section: worship
 title: "ఉయ్యాలమ్మ ఆలయం"
-summary: "వావిళ్లదొరువులో ఉయ్యాలమ్మకు అంకితమైన ఆలయం."
+summary: "పొరుగు గ్రామమైన వావిళ్లదొరువులోని ఉయ్యాలమ్మ తల్లి ఆలయం."
 status: published
 verifiedOn: '2026-12-04'
 source: "ప్రాజెక్టు సహకారి పంచుకున్న గూగుల్ మ్యాప్స్ నమోదు"

@@ -4,7 +4,7 @@ language: te
 page: places
 section: worship
 title: "శివాలయం, కొత్తపట్నం"
-summary: "కొత్తపట్నంలోని శివాలయం. గూగుల్ మ్యాప్స్‌లో దీని పేరు Sivalayam."
+summary: "మన పంచాయతీ గ్రామమైన పొరుగున ఉన్న కొత్తపట్నంలోని శివాలయం."
 status: published
 verifiedOn: '2026-12-04'
 source: "ప్రాజెక్టు సహకారి పంచుకున్న గూగుల్ మ్యాప్స్ నమోదు"
