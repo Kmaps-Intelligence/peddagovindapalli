@@ -36,7 +36,7 @@ export async function publishedRecords() {
 
 export function isArchived({ data }: RecordEntry) {
   const today = villageToday();
-  const electedRepresentative = data.page === 'leadership' && ['sarpanch', 'ward'].includes(data.section);
+  const electedRepresentative = data.page === 'leadership' && ['sarpanch', 'upa-sarpanch', 'ward'].includes(data.section);
   return data.status === 'archived'
     || Boolean(data.expiresOn && data.expiresOn < today)
     || Boolean(electedRepresentative && data.termEnd && data.termEnd < today);

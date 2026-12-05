@@ -309,7 +309,8 @@ content:
         options:
           values:
             - { value: sarpanch, label: Sarpanch }
-            - { value: ward, label: Upa-Sarpanch and ward members }
+            - { value: upa-sarpanch, label: Upa-Sarpanch }
+            - { value: ward, label: Ward members }
             - { value: administration, label: Panchayat administration }
             - { value: panchayat, label: Gram Panchayat information }
             - { value: works, label: Development works }

@@ -270,6 +270,11 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
 .leadership-role > h3 { margin-bottom: .55rem; }
 .leadership-primary .record-card { border-top: 3px solid var(--leaf); }
 .leadership-role + .record-grid { margin-top: 1.2rem; }
+/* Sarpanch and Upa-Sarpanch sit side by side, each in one card-grid column. */
+.leadership-pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.leadership-pair .record-grid { grid-template-columns: 1fr; }
+@media (max-width: 46rem) { .leadership-pair { grid-template-columns: 1fr 1fr; gap: .7rem; } }
+@media (max-width: 28rem) { .leadership-pair { grid-template-columns: 1fr; } }
 .record-copy h4 { font: 590 clamp(1.27rem, 2vw, 1.7rem)/1.15 var(--heading); }
 .record-card > a:hover h4 { text-decoration: underline; text-underline-offset: .22em; }
 .record-copy .record-verified { font-size: .85rem; color: var(--muted); }

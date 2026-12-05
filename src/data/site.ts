@@ -78,7 +78,8 @@ export const pages = {
     },
     sections: [
       { key: 'sarpanch', name: { en: 'Sarpanch', te: 'సర్పంచ్' } },
-      { key: 'ward', name: { en: 'Upa-Sarpanch and ward members', te: 'ఉప సర్పంచ్, వార్డు సభ్యులు' } },
+      { key: 'upa-sarpanch', name: { en: 'Upa-Sarpanch', te: 'ఉప సర్పంచ్' } },
+      { key: 'ward', name: { en: 'Ward members', te: 'వార్డు సభ్యులు' } },
       { key: 'administration', name: { en: 'Panchayat administration', te: 'పంచాయతీ పరిపాలన' } },
       { key: 'panchayat', name: { en: 'Gram Panchayat information', te: 'గ్రామ పంచాయతీ సమాచారం' } },
       { key: 'works', name: { en: 'Development works', te: 'అభివృద్ధి పనులు' } },
