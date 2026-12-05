@@ -1,11 +1,11 @@
 export const homepagePhoto = {
-  // Sunrise near Govinda Palli Palem, 25 March 2025, photo by Ahmad Shaik.
-  place: 'govindapalli-palem-beach',
+  // The Vinayaka Temple lit up after Vinayaka Chavithi, 28 August 2025, photo by Ahmad Shaik.
+  place: 'vinayaka-temple',
   alt: {
-    en: 'The sun rising over a calm sea, with a small boat on the water',
-    te: 'ప్రశాంత సముద్రంపై సూర్యోదయం, నీటిపై చిన్న పడవ'
+    en: 'The Vinayaka Temple gate and tower lit with strings of lights at night',
+    te: 'రాత్రి వేళ దీపాల తోరణాలతో వెలిగిపోతున్న వినాయక ఆలయ ద్వారం, గోపురం'
   },
-  caption: { en: 'Sunrise near Govinda Palli Palem · Ahmad Shaik', te: 'గోవిందపల్లి పాలెం వద్ద సూర్యోదయం · అహ్మద్ షేక్' }
+  caption: { en: 'Vinayaka Temple · Ahmad Shaik', te: 'వినాయక ఆలయం · అహ్మద్ షేక్' }
 } as const;
 
 export const home = {

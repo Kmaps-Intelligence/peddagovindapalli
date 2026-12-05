@@ -4,7 +4,7 @@ language: en
 page: gallery
 section: celebrations
 title: "Lights at the dargah"
-summary: "A lit display of green domes and minarets for a celebration in October 2025."
+summary: "A lit display of green domes and minarets, likely for the Masthan Vali Gandham, in October 2025."
 status: published
 verifiedOn: '2026-12-05'
 source: "Photo by Ahmad Shaik"

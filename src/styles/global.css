@@ -210,7 +210,7 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
   .nav-more { width: 100%; }
   .nav-dropdown { position: static; box-shadow: none; }
   .hero { min-height: 34rem; }
-  .hero-media { object-position: 38% center; }
+  .hero-media { object-position: 62% center; }
   .hero::after { background: linear-gradient(90deg, #122519ed, #12251980 73%, #12251940), linear-gradient(0deg, #122519ab, transparent 45%); }
   .hero-inner { padding-block: 3.6rem 4.6rem; }
   .hero h1 { font-size: clamp(2.9rem, 13vw, 5.6rem); }
