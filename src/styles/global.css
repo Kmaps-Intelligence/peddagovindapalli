@@ -274,7 +274,8 @@ figcaption { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
 .record-card > a:hover h4 { text-decoration: underline; text-underline-offset: .22em; }
 .record-copy .record-verified { font-size: .85rem; color: var(--muted); }
 
-.record-image.record-portrait { aspect-ratio: 1 / 1; object-fit: contain; background: var(--sand); }
+/* Fill every portrait card the same way, keeping faces (usually near the top) in view. */
+.record-image.record-portrait { aspect-ratio: 1 / 1; object-fit: cover; object-position: center 20%; background: var(--sand); }
 .profile-portrait { max-width: 23rem; }
 .section-illustration .reunion-cover { aspect-ratio: auto; }
 .youtube-frame { aspect-ratio: 16 / 9; position: relative; isolation: isolate; background: var(--forest-dark); }
